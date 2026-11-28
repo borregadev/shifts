@@ -1208,15 +1208,12 @@
                         pill.type = "button";
                         pill.className = `event-pill mobile-shift-pill w-full text-left px-1 sm:px-2 py-[3px] sm:py-1 rounded-[4px] sm:rounded-md border text-[8.5px] sm:text-[11px] font-semibold sm:font-medium leading-tight sm:truncate shadow-2xs transition cursor-pointer ${theme.pill}`;
                         const timeRangeText = formatShiftDisplayRange(sh);
-                        const isSwapped = sh.color === "amber";
                         if (sh.label) {
                             pill.innerHTML = `<span class="block">${escapeHtml(timeRangeText)}</span><span class="block sm:inline font-medium opacity-95"><span class="hidden sm:inline"> · </span>${escapeHtml(sh.label)}</span>`;
-                        } else if (isSwapped) {
-                            pill.innerHTML = `<span class="block">${escapeHtml(timeRangeText)}</span><span class="block sm:inline font-medium opacity-90"><span class="hidden sm:inline"> · </span>Swap</span>`;
                         } else {
                             pill.textContent = timeRangeText;
                         }
-                        pill.title = `${timeRangeText}${sh.label ? ` (${sh.label})` : ""}${isSwapped ? " — Swap / Change" : ""}`;
+                        pill.title = `${timeRangeText}${sh.label ? ` (${sh.label})` : ""}`;
 
                         pill.addEventListener("click", (e) => {
                             e.stopPropagation();
@@ -1472,11 +1469,10 @@
                     ? `${formatShiftDisplayRange(sh)} · ${sh.label}`
                     : formatShiftDisplayRange(sh);
                 const subDateText = isTodayItem ? "Today" : formatShortDayDate(sh.date);
-                const displayBadge = isSwapped ? `${badgeLabel} · Swap` : badgeLabel;
 
                 row.innerHTML = `
                     <div class="min-w-0">
-                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400"}">${escapeHtml(displayBadge)}</span>
+                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400"}">${escapeHtml(badgeLabel)}</span>
                         <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
                             <span class="w-2 h-2 rounded-full ${theme.dot} flex-shrink-0"></span>
                             <span class="text-xs font-bold text-zinc-950 truncate">${escapeHtml(shiftPrimaryText)}</span>
@@ -1783,7 +1779,10 @@
                 const endTime = args.endTime || "18:00";
                 const isExplicitSwap = Boolean(args.isSwap === true || args.color === "amber");
                 const color = isExplicitSwap ? "amber" : "indigo";
-                const label = String(args.label || "").trim();
+                let label = String(args.label || "").trim();
+                if (isExplicitSwap && /^(swap|swapped|shift swap|change|changed)$/i.test(label)) {
+                    label = "";
+                }
                 const recurrence = args.recurrence || "none";
 
                 if (op === "add" && recurrence && recurrence !== "none") {
@@ -1923,7 +1922,7 @@ Respond ONLY with a valid JSON object using this exact structure:
 CRITICAL RULES:
 - Whenever the user asks to add, set, change, move, swap, or delete one or more shifts, populate the "actions" array with one "manage_shift" object per shift!
 - Always use 24-hour HH:MM format for startTime and endTime (e.g., "09:00", "18:00", "20:30").
-- ALWAYS default to "color": "indigo" and "isSwap": false for every shift unless the user explicitly says the word "swap" (or asks to mark it as a swap). Simply changing shift hours or moving a shift must stay "indigo".
+- ALWAYS default to "color": "indigo" and "isSwap": false for every shift unless the user explicitly says the word "swap" (or asks to mark it as a swap). When a shift is a swap, ONLY set "color": "amber" and "isSwap": true—do NOT put "Swap" into the "label" field unless the user explicitly asks for a note/role. Simply changing shift hours or moving a shift must stay "indigo".
 - Resolve relative dates ("today", "tomorrow", "next Monday", "this Friday", "28th") accurately into YYYY-MM-DD using Today = ${todayHuman} (${snapshot.today}).
 - If the user is only asking a question about their rota or hours, set "actions": [].`;
 
@@ -2104,7 +2103,7 @@ CRITICAL RULES:
 CRITICAL LANGUAGE RULE: The user is ALWAYS speaking English. Both your spoken responses and all speech-to-text transcripts (input and output) MUST be strictly in English using the standard Latin alphabet only. Never transcribe or respond in Welsh, Spanish, Portuguese, French, or any other non-English language.
 Speak concisely in English. Today is ${todayHuman} (${snapshot.today}).
 Selected shift date is ${snapshot.selectedShiftDate}. Current shifts rota JSON: ${JSON.stringify(snapshot)}.
-Use tools to read, add, update, swap, or delete shifts. Always use 24-hour HH:MM format (08:00-17:00, 09:00-18:00, 10:00-19:00, 11:00-20:00, 11:30-20:30, or custom times). ALWAYS use color "indigo" and isSwap: false by default—ONLY set color "amber" and isSwap: true if the user explicitly says it is a "swap".
+Use tools to read, add, update, swap, or delete shifts. Always use 24-hour HH:MM format (08:00-17:00, 09:00-18:00, 10:00-19:00, 11:00-20:00, 11:30-20:30, or custom times). ALWAYS use color "indigo" and isSwap: false by default—ONLY set color "amber" and isSwap: true if the user explicitly says it is a "swap", and do NOT add "Swap" as text into the label field.
 Stay connected and keep listening between turns until the user explicitly asks to end the call or says goodbye. Call get_shifts_state if you need to verify shift IDs before updating or deleting. Call end_call only when the user explicitly says goodbye, "that's it", or asks to hang up.`,
                     tools: [{
                         functionDeclarations: [
