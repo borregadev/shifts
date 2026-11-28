@@ -996,7 +996,7 @@
                 const signedInEmail = String(result?.user?.email || "").trim().toLowerCase();
                 if (signedInEmail !== ALLOWED_USER_EMAIL) {
                     await signOut(firebaseAuth);
-                    showLoginScreen(false, `Access restricted: only ${ALLOWED_USER_EMAIL} is authorized.`);
+                    showLoginScreen(false, "");
                     return;
                 }
                 showToast("Signed in with Google");
@@ -2517,7 +2517,7 @@ Stay connected and keep listening between turns until the user explicitly asks t
                         currentUser = null;
                         updateGoogleAuthButton(null);
                         try { await signOut(firebaseAuth); } catch (_) { }
-                        showLoginScreen(false, `Access restricted: only ${ALLOWED_USER_EMAIL} is authorized.`);
+                        showLoginScreen(false, "");
                         return;
                     }
                     currentUser = user || null;
