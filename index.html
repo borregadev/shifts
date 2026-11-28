@@ -1,0 +1,2498 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UGG Knightsbridge Shifts</title>
+    <!-- Favicon & Flaticon UIcons -->
+    <link rel="icon" type="image/svg+xml"
+        href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Cpath fill='%23ffffff' d='M22 14a2.5 2.5 0 0 1 2.5 2.5V20h15v-3.5a2.5 2.5 0 0 1 5 0V20H47a5 5 0 0 1 5 5v21a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5V25a5 5 0 0 1 5-5h2.5v-3.5A2.5 2.5 0 0 1 22 14zm-5 15v17h30V29H17z'/%3E%3C/svg%3E">
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
+    <link rel="stylesheet"
+        href="https://cdn-uicons.flaticon.com/2.6.0/uicons-solid-rounded/css/uicons-solid-rounded.css">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 1px 3px rgba(15, 23, 42, 0.03), 0 8px 24px -6px rgba(15, 23, 42, 0.05)',
+                        'float': '0 10px 30px -5px rgba(15, 23, 42, 0.12), 0 4px 10px -2px rgba(15, 23, 42, 0.04)',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        html {
+            overflow-y: scroll;
+            scrollbar-gutter: stable;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+            font-variant-numeric: tabular-nums;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        @media print {
+            @page {
+                size: A4 landscape;
+                margin: 4mm;
+            }
+
+            html,
+            body {
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                overflow: hidden !important;
+                background: #ffffff !important;
+                color: #09090b !important;
+                font-size: 9pt;
+            }
+
+            .no-print {
+                display: none !important;
+            }
+
+            #shifts-day-popover,
+            #shifts-month-year-popover {
+                display: none !important;
+            }
+
+            .page-container {
+                padding: 0 !important;
+                margin: 0 !important;
+                max-width: none !important;
+                width: 100% !important;
+                height: 100vh !important;
+                display: flex !important;
+                flex-direction: column !important;
+            }
+
+            .workspace-grid {
+                display: flex !important;
+                flex-direction: column !important;
+                width: 100% !important;
+                height: 100% !important;
+                gap: 0 !important;
+            }
+
+            .calendar-primary-col {
+                width: 100% !important;
+                height: 100% !important;
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+                gap: 0 !important;
+            }
+
+            .calendar-shell {
+                width: 100% !important;
+                height: 100% !important;
+                min-height: 0 !important;
+                display: flex !important;
+                flex-direction: column !important;
+                border-radius: 0 !important;
+                border: 1px solid #94a3b8 !important;
+                box-shadow: none !important;
+            }
+
+            .calendar-top-bar {
+                padding: 6px 10px !important;
+                flex-shrink: 0 !important;
+            }
+
+            .week-header-row {
+                grid-template-columns: 30px repeat(7, minmax(0, 1fr)) !important;
+                padding: 4px 0 !important;
+                flex-shrink: 0 !important;
+                background-color: #f8fafc !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .calendar-grid {
+                border-top: 1px solid #cbd5e1 !important;
+                flex: 1 1 auto !important;
+                min-height: 0 !important;
+                display: grid !important;
+                grid-template-columns: 30px repeat(7, minmax(0, 1fr)) !important;
+                grid-auto-rows: minmax(0, 1fr) !important;
+                height: 100% !important;
+            }
+
+            .week-num-cell {
+                border-color: #cbd5e1 !important;
+                border-width: 0 1px 1px 0 !important;
+                font-size: 7.5pt !important;
+                padding-top: 4px !important;
+                background-color: #f8fafc !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+            }
+
+            .day-cell {
+                min-height: 0 !important;
+                height: 100% !important;
+                border-color: #cbd5e1 !important;
+                border-width: 0 1px 1px 0 !important;
+                page-break-inside: avoid;
+                padding: 3px 4px !important;
+                overflow: hidden !important;
+                background: #ffffff !important;
+                box-shadow: none !important;
+                outline: none !important;
+            }
+
+            .is-today-badge {
+                background-color: transparent !important;
+                color: #09090b !important;
+                font-weight: 800 !important;
+                border: none !important;
+                box-shadow: none !important;
+                width: auto !important;
+                height: auto !important;
+            }
+
+            .event-pill {
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                font-size: 7.5pt !important;
+                padding: 1px 4px !important;
+                margin-bottom: 1px !important;
+                line-height: 1.15 !important;
+                white-space: nowrap !important;
+                overflow: hidden !important;
+                text-overflow: ellipsis !important;
+                display: block !important;
+            }
+        }
+
+        .clean-scroll::-webkit-scrollbar {
+            height: 5px;
+            width: 5px;
+        }
+
+        .clean-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .clean-scroll::-webkit-scrollbar-thumb {
+            background: #d4d4d8;
+            border-radius: 9999px;
+        }
+
+        .clean-scroll::-webkit-scrollbar-thumb:hover {
+            background: #a1a1aa;
+        }
+
+        .clean-scroll {
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: thin;
+        }
+
+        @media (max-width: 639px) {
+            .mobile-shift-pill {
+                display: flex !important;
+                flex-direction: column !important;
+                align-items: flex-start !important;
+                gap: 1px !important;
+                white-space: normal !important;
+                overflow: visible !important;
+                text-overflow: clip !important;
+                word-break: normal !important;
+                overflow-wrap: break-word !important;
+                padding: 3px 5px !important;
+                border-radius: 5px !important;
+                line-height: 1.2 !important;
+                font-size: 8.5px !important;
+                font-weight: 600 !important;
+                letter-spacing: -0.01em !important;
+            }
+        }
+
+        @keyframes liveEqualizer {
+            0%, 100% { transform: scaleY(0.35); }
+            50% { transform: scaleY(1); }
+        }
+
+        .ai-eq-bar {
+            transform-origin: center;
+            animation: liveEqualizer 1.15s ease-in-out infinite;
+        }
+
+        .ai-eq-bar:nth-child(2) { animation-delay: 0.18s; }
+        .ai-eq-bar:nth-child(3) { animation-delay: 0.36s; }
+        .ai-eq-bar:nth-child(4) { animation-delay: 0.22s; }
+    </style>
+</head>
+
+<body
+    class="bg-[#F4F5F7] font-sans text-zinc-900 min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-indigo-100 selection:text-indigo-950">
+
+    <!-- Status Toast -->
+    <div id="status-toast"
+        class="hidden no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-zinc-950 text-white px-4 py-2.5 rounded-full shadow-float border border-zinc-800 flex items-center gap-2 text-xs font-medium pointer-events-none">
+        <i id="status-toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
+        <span id="status-toast-msg">Saved</span>
+    </div>
+
+    <!-- Top Application Header -->
+    <header id="app-header"
+        class="no-print sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+            <!-- Brand & Storage Status -->
+            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+                <div
+                    class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
+                    <i class="fa-regular fa-clock text-sm sm:text-base"></i>
+                </div>
+                <div class="min-w-0 flex items-center gap-2">
+                    <h1 class="text-[13px] sm:text-base font-bold text-zinc-950 tracking-tight truncate">UGG Knightsbridge</h1>
+                </div>
+                <button type="button" id="cloud-sync-pill"
+                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/80 text-[11px] font-medium text-zinc-600 transition flex-shrink-0 max-w-[170px] sm:max-w-none"
+                    title="Storage sync status">
+                    <span id="cloud-sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0"></span>
+                    <span id="cloud-sync-text" class="truncate">Local</span>
+                </button>
+            </div>
+
+            <!-- Right Actions -->
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80">
+                    <button type="button" id="settings-btn"
+                        class="w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
+                        title="Settings & Backup">
+                        <i class="fa-solid fa-gear text-xs w-3.5 text-center"></i>
+                        <span class="hidden lg:inline">Settings</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Shifts Workspace -->
+    <main id="app-main" class="page-container flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-5 sm:py-6">
+        <div class="workspace-grid grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 items-start">
+
+            <!-- Primary Left Column: Shifts Rota Calendar -->
+            <div class="calendar-primary-col lg:col-span-8 xl:col-span-9 flex flex-col gap-5">
+                <section id="shifts-workspace-view"
+                    class="calendar-shell bg-white rounded-3xl border border-zinc-200/85 shadow-soft overflow-hidden">
+                    <!-- Shifts Month Navigation Bar -->
+                    <div
+                        class="calendar-top-bar px-4 sm:px-6 py-4 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-3 relative">
+                        <div class="flex items-center gap-2.5 flex-wrap">
+                            <div class="relative">
+                                <button type="button" id="shifts-month-year-picker-trigger"
+                                    class="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-950 tracking-tight hover:bg-zinc-100/80 px-2.5 py-1.5 -ml-2.5 rounded-xl transition">
+                                    <span id="shifts-current-month-display">November 2026</span>
+                                    <i id="shifts-month-year-chevron"
+                                        class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
+                                </button>
+
+                                <!-- Shifts Month / Year Quick Popover -->
+                                <div id="shifts-month-year-popover"
+                                    class="hidden no-print absolute left-0 top-full mt-2 z-40 w-72 bg-white rounded-2xl shadow-float border border-zinc-200 p-4">
+                                    <div class="grid grid-cols-3 gap-3">
+                                        <div id="shifts-picker-months-grid" class="col-span-2 grid grid-cols-3 gap-1.5"></div>
+                                        <div id="shifts-picker-years-scroll"
+                                            class="col-span-1 max-h-44 overflow-y-auto clean-scroll border-l border-zinc-100 pl-2 space-y-1">
+                                        </div>
+                                    </div>
+                                    <div class="mt-3 pt-3 border-t border-zinc-100 flex justify-end">
+                                        <button type="button" id="shifts-picker-jump-today-btn"
+                                            class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 px-2.5 py-1 rounded-lg hover:bg-indigo-50 transition">
+                                            Jump to Today
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Segmented Month Controls -->
+                        <div
+                            class="no-print inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80">
+                            <button type="button" id="shifts-prev-month-btn"
+                                class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-white transition"
+                                title="Previous Month">
+                                <i class="fa-solid fa-chevron-left text-xs"></i>
+                            </button>
+                            <button type="button" id="shifts-today-btn"
+                                class="px-3 h-8 rounded-lg text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:bg-white transition">
+                                Today
+                            </button>
+                            <button type="button" id="shifts-next-month-btn"
+                                class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-white transition"
+                                title="Next Month">
+                                <i class="fa-solid fa-chevron-right text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Quick One-Tap Shift Preset Popover (Opens on Day Click) -->
+                    <div id="shifts-day-popover"
+                        class="hidden no-print fixed z-[80] w-64 bg-white rounded-2xl shadow-float border border-indigo-200/90 p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-100">
+                            <div class="min-w-0">
+                                <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-indigo-600">Add Shift</span>
+                                <span id="shifts-popover-date-label" class="block text-xs font-bold text-zinc-950 truncate">Thu 26 Nov</span>
+                            </div>
+                            <button type="button" id="close-shifts-popover-btn"
+                                class="w-6 h-6 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 flex items-center justify-center transition flex-shrink-0"
+                                title="Close">
+                                <i class="fa-solid fa-xmark text-xs"></i>
+                            </button>
+                        </div>
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <button type="button" data-quick-shift="08:00-17:00"
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                08:00 – 17:00
+                            </button>
+                            <button type="button" data-quick-shift="09:00-18:00"
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                09:00 – 18:00
+                            </button>
+                            <button type="button" data-quick-shift="10:00-19:00"
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                10:00 – 19:00
+                            </button>
+                            <button type="button" data-quick-shift="11:00-20:00"
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                11:00 – 20:00
+                            </button>
+                            <button type="button" data-quick-shift="11:30-20:30"
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                11:30 – 20:30
+                            </button>
+                            <button type="button" data-quick-shift="custom"
+                                class="px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 text-[11px] font-semibold transition inline-flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-sliders text-[9.5px]"></i>
+                                <span>Custom</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Weekday Header Row -->
+                    <div
+                        class="week-header-row grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] bg-zinc-50/70 border-b border-zinc-200/70 py-2.5 text-center text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 select-none">
+                        <div class="px-1">Wk</div>
+                        <div>Mon</div>
+                        <div>Tue</div>
+                        <div>Wed</div>
+                        <div>Thu</div>
+                        <div>Fri</div>
+                        <div>Sat</div>
+                        <div>Sun</div>
+                    </div>
+
+                    <!-- Shifts Calendar Days Grid -->
+                    <div id="shifts-days-grid"
+                        class="calendar-grid grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))]">
+                    </div>
+                </section>
+            </div>
+
+            <!-- Right Inspector & AI Assistant Column -->
+            <aside class="no-print lg:col-span-4 xl:col-span-3 flex flex-col gap-5">
+
+                <!-- Rota Summary Card: Today + Next Shift -->
+                <section id="selected-shifts-card" class="bg-white rounded-3xl border border-zinc-200/85 shadow-soft p-5">
+                    <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-zinc-100">
+                        <div class="min-w-0">
+                            <span
+                                class="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Rota
+                                Overview</span>
+                            <h2 id="shifts-summary-month-title" class="text-sm font-bold text-zinc-950 truncate mt-0.5">
+                                Today &amp; Next Shift</h2>
+                        </div>
+                        <button type="button" id="selected-shifts-add-btn"
+                            class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
+                            title="Add shift">
+                            <i class="fa-solid fa-plus text-xs"></i>
+                        </button>
+                    </div>
+                    <div id="shifts-summary-week-list" class="mt-3.5 space-y-2"></div>
+                </section>
+
+                <!-- AI Shifts Assistant Card -->
+                <section class="bg-white rounded-3xl border border-zinc-200/85 shadow-soft p-5">
+                    <div class="flex items-center justify-between gap-2 mb-3.5">
+                        <div class="flex items-center gap-2">
+                            <div
+                                class="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center shadow-2xs">
+                                <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+                                    <path d="M11 2L13.1 7.9L19 10L13.1 12.1L11 18L8.9 12.1L3 10L8.9 7.9L11 2Z" />
+                                    <path class="animate-pulse" d="M18.5 14L19.4 16.6L22 17.5L19.4 18.4L18.5 21L17.6 18.4L15 17.5L17.6 16.6L18.5 14Z" />
+                                    <circle cx="19" cy="5" r="1.15" class="opacity-85" />
+                                </svg>
+                            </div>
+                            <h2 class="text-sm font-bold text-zinc-950 tracking-tight">AI Assistant</h2>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button type="button" id="ai-live-call-btn"
+                                class="group relative inline-flex items-center gap-2 p-[1px] rounded-full bg-gradient-to-r from-indigo-500/70 via-sky-400/70 to-violet-500/70 hover:from-indigo-400 hover:via-sky-300 hover:to-violet-400 active:scale-[0.98] shadow-[0_4px_16px_-4px_rgba(99,102,241,0.45)] transition-all duration-200"
+                                title="Start Live AI Voice Session">
+                                <span
+                                    class="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/95 group-hover:bg-zinc-900/90 backdrop-blur-md text-white text-xs font-semibold tracking-tight transition-colors">
+                                    <span class="relative flex items-center justify-center w-3.5 h-3.5">
+                                        <span
+                                            class="absolute inset-0 rounded-full bg-indigo-400/40 blur-[4px] group-hover:bg-sky-300/60 transition"></span>
+                                        <span class="relative flex items-center gap-[2px] h-3">
+                                            <span
+                                                class="w-[2px] h-1.5 bg-indigo-300 group-hover:h-2.5 group-hover:bg-white rounded-full transition-all duration-200"></span>
+                                            <span
+                                                class="w-[2px] h-3 bg-white rounded-full transition-all duration-200"></span>
+                                            <span
+                                                class="w-[2px] h-2 bg-sky-300 group-hover:h-3 group-hover:bg-white rounded-full transition-all duration-200"></span>
+                                            <span
+                                                class="w-[2px] h-1 bg-violet-300 group-hover:h-2 group-hover:bg-white rounded-full transition-all duration-200"></span>
+                                        </span>
+                                    </span>
+                                    <span
+                                        class="bg-gradient-to-r from-white via-zinc-100 to-indigo-100 bg-clip-text text-transparent">Live
+                                        Voice</span>
+                                </span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Command Input Form -->
+                    <form id="ai-command-form" class="relative flex items-center gap-1.5">
+                        <div class="relative flex-1 min-w-0">
+                            <input type="text" id="ai-command-input" placeholder="Ask or manage shifts..."
+                                class="w-full pl-3.5 pr-9 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl text-xs text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition">
+                            <button type="button" id="ai-voice-btn"
+                                class="absolute inset-y-0 right-0 px-2.5 text-zinc-400 hover:text-zinc-800 flex items-center justify-center transition"
+                                title="Dictate command">
+                                <i id="ai-voice-icon" class="fi fi-rr-microphone text-sm leading-none"></i>
+                            </button>
+                        </div>
+                        <button type="submit" id="ai-submit-btn"
+                            class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
+                            title="Send">
+                            <i class="fa-solid fa-arrow-up text-xs"></i>
+                        </button>
+                    </form>
+
+                    <!-- Live Voice Session Status Bar -->
+                    <div id="live-call-panel" class="hidden mt-4 pt-4 border-t border-zinc-100">
+                        <div
+                            class="relative overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-950 to-black text-white rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2.5 shadow-[0_10px_25px_-6px_rgba(9,9,11,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10">
+                            <div
+                                class="pointer-events-none absolute -left-6 -top-6 w-24 h-24 rounded-full bg-indigo-500/15 blur-xl">
+                            </div>
+                            <div class="relative flex items-center gap-2.5 min-w-0">
+                                <div
+                                    class="w-8 h-8 rounded-full bg-white/[0.07] ring-1 ring-white/15 flex items-center justify-center flex-shrink-0">
+                                    <div class="flex items-end gap-[2px] h-3">
+                                        <span class="ai-eq-bar w-[2px] h-3 bg-indigo-400 rounded-full"></span>
+                                        <span class="ai-eq-bar w-[2px] h-3 bg-sky-300 rounded-full"></span>
+                                        <span class="ai-eq-bar w-[2px] h-3 bg-emerald-400 rounded-full"></span>
+                                        <span class="ai-eq-bar w-[2px] h-3 bg-indigo-300 rounded-full"></span>
+                                    </div>
+                                </div>
+                                <div class="min-w-0">
+                                    <span
+                                        class="block text-[10px] font-semibold uppercase tracking-widest text-indigo-300/90">AI
+                                        Live</span>
+                                    <span id="live-call-status"
+                                        class="block text-xs font-medium text-zinc-100 truncate">Connecting...</span>
+                                </div>
+                            </div>
+                            <div class="relative flex items-center gap-1.5 flex-shrink-0">
+                                <button type="button" id="live-call-mute-btn"
+                                    class="w-8 h-8 rounded-full bg-white/[0.08] hover:bg-white/[0.16] active:scale-95 text-zinc-200 hover:text-white ring-1 ring-white/15 backdrop-blur-md flex items-center justify-center transition"
+                                    title="Mute / Unmute">
+                                    <i id="live-call-mute-icon" class="fa-solid fa-microphone text-[11px]"></i>
+                                </button>
+                                <button type="button" id="live-call-end-btn"
+                                    class="group inline-flex items-center gap-1.5 px-3.5 h-8 rounded-full bg-white/[0.12] hover:bg-white text-white hover:text-zinc-950 active:scale-95 text-[11px] font-semibold tracking-tight backdrop-blur-md ring-1 ring-white/25 hover:ring-white shadow-[0_2px_12px_-2px_rgba(255,255,255,0.18)] transition-all duration-200"
+                                    title="End Voice Session">
+                                    <span
+                                        class="w-2 h-2 rounded-[2.5px] bg-indigo-300 group-hover:bg-zinc-950 transition-colors"></span>
+                                    <span>End</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Live Transcript -->
+                    <div id="ai-transcript-wrapper" class="hidden mt-4 pt-4 border-t border-zinc-100">
+                        <div class="flex items-center justify-between mb-2.5">
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Live
+                                Transcript</span>
+                            <button type="button" id="ai-transcript-clear-btn"
+                                class="text-[11px] font-medium text-zinc-400 hover:text-zinc-700 transition">
+                                Clear
+                            </button>
+                        </div>
+                        <div id="ai-transcript-list" class="space-y-3 max-h-64 overflow-y-auto clean-scroll pr-0.5">
+                        </div>
+                    </div>
+                </section>
+
+            </aside>
+        </div>
+    </main>
+
+    <!-- Add / Edit Shift Modal -->
+    <div id="shift-modal"
+        class="hidden no-print fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div
+            class="bg-white rounded-t-3xl sm:rounded-3xl shadow-float border border-zinc-200 w-full max-w-md overflow-hidden p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-100">
+                <div class="flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
+                    <h3 id="shift-modal-title" class="font-semibold text-zinc-950 text-[15px] tracking-tight">Add Shift</h3>
+                </div>
+                <button type="button" id="close-shift-modal-btn"
+                    class="text-zinc-400 hover:text-zinc-800 rounded-xl hover:bg-zinc-100 transition w-8 h-8 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <form id="shift-form" class="mt-5 space-y-4">
+                <input type="hidden" id="shift-id">
+                <input type="hidden" id="shift-preset-key" value="09:00-18:00">
+                <input type="hidden" id="shift-color" value="indigo">
+
+                <!-- Predetermined Shift Presets + Custom -->
+                <div>
+                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Shift Hours</span>
+                    <div id="shift-preset-grid" class="grid grid-cols-3 gap-2">
+                        <button type="button" data-shift-preset="08:00-17:00"
+                            class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
+                            08:00 – 17:00
+                        </button>
+                        <button type="button" data-shift-preset="09:00-18:00"
+                            class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
+                            09:00 – 18:00
+                        </button>
+                        <button type="button" data-shift-preset="10:00-19:00"
+                            class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
+                            10:00 – 19:00
+                        </button>
+                        <button type="button" data-shift-preset="11:00-20:00"
+                            class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
+                            11:00 – 20:00
+                        </button>
+                        <button type="button" data-shift-preset="11:30-20:30"
+                            class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
+                            11:30 – 20:30
+                        </button>
+                        <button type="button" data-shift-preset="custom"
+                            class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
+                            Custom
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Custom Time Range Fields -->
+                <div id="shift-custom-time-wrap" class="hidden grid grid-cols-2 gap-3 p-3 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+                    <div>
+                        <label for="shift-start-time"
+                            class="block text-[10.5px] font-semibold text-indigo-900/75 uppercase tracking-wider mb-1">Start Time</label>
+                        <input type="time" id="shift-start-time" value="09:00"
+                            class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-zinc-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition">
+                    </div>
+                    <div>
+                        <label for="shift-end-time"
+                            class="block text-[10.5px] font-semibold text-indigo-900/75 uppercase tracking-wider mb-1">End Time</label>
+                        <input type="time" id="shift-end-time" value="18:00"
+                            class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-zinc-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="shift-label"
+                        class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">Role / Note (Optional)</label>
+                    <input type="text" id="shift-label" placeholder="e.g. Floor, Opening, Closing, Manager"
+                        class="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
+                </div>
+
+                <!-- Shift Colour / Swap Status Toggle -->
+                <div>
+                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Shift Status / Colour</span>
+                    <div id="shift-color-grid" class="grid grid-cols-2 gap-2">
+                        <button type="button" data-shift-color="indigo"
+                            class="py-2 px-3 rounded-xl border text-xs font-semibold transition inline-flex items-center justify-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-indigo-600 flex-shrink-0"></span>
+                            <span>Standard Shift</span>
+                        </button>
+                        <button type="button" data-shift-color="amber"
+                            class="py-2 px-3 rounded-xl border text-xs font-semibold transition inline-flex items-center justify-center gap-2">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 flex-shrink-0"></span>
+                            <span>Swap / Change</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="shift-date"
+                            class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">Date</label>
+                        <input type="date" id="shift-date" required
+                            class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
+                    </div>
+                    <div>
+                        <label for="shift-recurrence"
+                            class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">Repeat</label>
+                        <select id="shift-recurrence"
+                            class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
+                            <option value="none">Single day</option>
+                            <option value="weekly">Weekly</option>
+                            <option value="biweekly">Every 2 weeks</option>
+                            <option value="daily">Daily (7 days)</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-4 border-t border-zinc-100">
+                    <button type="button" id="delete-shift-btn"
+                        class="hidden px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+                        Delete
+                    </button>
+                    <div class="flex items-center gap-2 ml-auto">
+                        <button type="button" id="cancel-shift-modal-btn"
+                            class="px-4 py-2.5 border border-zinc-200 text-zinc-600 rounded-xl text-xs font-semibold hover:bg-zinc-50 transition">
+                            Cancel
+                        </button>
+                        <button type="submit"
+                            class="px-5 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition shadow-2xs">
+                            Save Shift
+                        </button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Settings Modal (AI Voice, API Key & Shifts Backup) -->
+    <div id="settings-modal"
+        class="hidden no-print fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        <div
+            class="bg-white rounded-t-3xl sm:rounded-3xl shadow-float border border-zinc-200 w-full max-w-md max-h-[92vh] overflow-y-auto p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-100">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center">
+                        <i class="fa-solid fa-gear"></i>
+                    </div>
+                    <h3 class="font-semibold text-zinc-950 text-[15px] tracking-tight">Shifts Settings</h3>
+                </div>
+                <button type="button" id="close-settings-modal-btn"
+                    class="text-zinc-400 hover:text-zinc-800 rounded-xl hover:bg-zinc-100 transition w-8 h-8 flex items-center justify-center">
+                    <i class="fa-solid fa-xmark text-sm"></i>
+                </button>
+            </div>
+
+            <form id="settings-form" class="mt-5 space-y-5">
+                <!-- 1. AI Voice Selection & Live Preview -->
+                <div class="space-y-2">
+                    <label for="ai-voice-select"
+                        class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                        AI Assistant Voice
+                    </label>
+                    <div class="flex items-center gap-2">
+                        <div class="relative flex-1 min-w-0">
+                            <select id="ai-voice-select"
+                                class="w-full appearance-none pl-3.5 pr-9 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition cursor-pointer">
+                                <option value="Aoede">Aoede — Warm & Conversational</option>
+                                <option value="Kore">Kore — Firm & Articulate</option>
+                                <option value="Leda">Leda — Youthful & Bright</option>
+                                <option value="Zephyr">Zephyr — Crisp & Upbeat</option>
+                                <option value="Puck">Puck — Friendly & Lively</option>
+                                <option value="Charon">Charon — Deep & Calm</option>
+                                <option value="Fenrir">Fenrir — Dynamic & Engaging</option>
+                                <option value="Orus">Orus — Grounded & Steady</option>
+                            </select>
+                            <i
+                                class="fa-solid fa-chevron-down text-xs text-zinc-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                        </div>
+                        <button type="button" id="preview-ai-voice-btn"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200 rounded-xl text-xs font-semibold transition flex-shrink-0"
+                            title="Listen to selected voice">
+                            <i id="preview-ai-voice-icon" class="fa-solid fa-volume-high text-xs"></i>
+                            <span id="preview-ai-voice-label">Preview</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 2. Gemini API Key -->
+                <div class="pt-4 border-t border-zinc-100 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label for="ai-api-key-input"
+                            class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                            Gemini API Key
+                        </label>
+                        <button type="button" id="clear-ai-key-btn"
+                            class="text-[11px] font-semibold text-rose-600 hover:text-rose-700">
+                            Remove Key
+                        </button>
+                    </div>
+                    <input type="password" id="ai-api-key-input" placeholder="AIzaSy..."
+                        class="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition">
+                    <p class="text-[11px] text-zinc-500 leading-relaxed">
+                        Saved locally in your browser (and synced if Firebase is configured).
+                    </p>
+                </div>
+
+                <!-- 3. JSON Backup & Restore -->
+                <div class="pt-4 border-t border-zinc-100 space-y-2.5">
+                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                        Shifts Backup
+                    </span>
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button type="button" id="save-backup-btn"
+                            class="inline-flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-semibold px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs transition">
+                            <i class="fa-solid fa-download text-xs text-zinc-500"></i>
+                            <span>Export JSON</span>
+                        </button>
+                        <label for="restore-file-input" id="restore-backup-btn"
+                            class="cursor-pointer inline-flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-semibold px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs transition relative overflow-hidden">
+                            <i class="fa-solid fa-upload text-xs text-zinc-500"></i>
+                            <span>Import JSON</span>
+                            <input type="file" id="restore-file-input" accept=".json,application/json,text/plain"
+                                class="sr-only">
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="flex items-center justify-end gap-2 pt-4 border-t border-zinc-100">
+                    <button type="button" id="cancel-settings-btn"
+                        class="px-4 py-2.5 border border-zinc-200 text-zinc-600 rounded-xl text-xs font-semibold hover:bg-zinc-50 transition">
+                        Cancel
+                    </button>
+                    <button type="submit"
+                        class="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white rounded-xl text-xs font-semibold transition">
+                        Save Settings
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Application Script -->
+    <script type="module">
+        import { GoogleGenAI, Modality, Type } from "https://esm.sh/@google/genai@1.44.0";
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+
+        // =========================================================================
+        // FIREBASE CONFIG (Silent Auth + Cloud Sync — Lock Screen Disabled)
+        // =========================================================================
+        const firebaseConfig = {
+            apiKey: "AIzaSyCFP4UKwD8Agb0PeGjMbM_Bb0Pfu1dxiPA",
+            authDomain: "shifts-7ca7a.firebaseapp.com",
+            projectId: "shifts-7ca7a",
+            storageBucket: "shifts-7ca7a.firebasestorage.app",
+            messagingSenderId: "780267303812",
+            appId: "1:780267303812:web:c956948dd6a389882de3d1"
+        };
+
+        const SHIFTS_STORAGE_KEY = "ugg_knightsbridge_shifts_v1";
+        const AI_KEY_STORAGE_KEY = "ugg_knightsbridge_gemini_key_v1";
+        const AI_VOICE_STORAGE_KEY = "ugg_knightsbridge_gemini_voice_v1";
+
+        const memoryFallbackStorage = new Map();
+        const safeStorage = {
+            getItem(key) {
+                try {
+                    return window.localStorage.getItem(key);
+                } catch (_) {
+                    return memoryFallbackStorage.has(key) ? memoryFallbackStorage.get(key) : null;
+                }
+            },
+            setItem(key, val) {
+                memoryFallbackStorage.set(key, String(val));
+                try {
+                    window.localStorage.setItem(key, String(val));
+                } catch (_) { }
+            },
+            removeItem(key) {
+                memoryFallbackStorage.delete(key);
+                try {
+                    window.localStorage.removeItem(key);
+                } catch (_) { }
+            }
+        };
+
+        const VALID_VOICES = ["Aoede", "Kore", "Leda", "Zephyr", "Puck", "Charon", "Fenrir", "Orus"];
+        const MONTHS = [
+            "January", "February", "March", "April", "May", "June",
+            "July", "August", "September", "October", "November", "December"
+        ];
+        const MONTHS_SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+        const WEEKDAYS_FULL = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+        const WEEKDAYS_SHORT = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+        const SHIFT_THEMES = {
+            indigo: {
+                name: "Standard",
+                swatch: "bg-indigo-600",
+                pill: "bg-indigo-600 text-white border-indigo-700 hover:bg-indigo-700",
+                dot: "bg-indigo-600",
+                card: "bg-indigo-50/75 hover:bg-indigo-100/75 border-indigo-200/80",
+                badgeText: "text-indigo-600"
+            },
+            amber: {
+                name: "Swap / Change",
+                swatch: "bg-amber-500",
+                pill: "bg-amber-500 text-zinc-950 border-amber-600 hover:bg-amber-600",
+                dot: "bg-amber-500",
+                card: "bg-amber-50/85 hover:bg-amber-100/80 border-amber-200/90",
+                badgeText: "text-amber-700"
+            }
+        };
+
+        function getShiftTheme(shiftObj) {
+            return shiftObj?.color === "amber" ? SHIFT_THEMES.amber : SHIFT_THEMES.indigo;
+        }
+
+        const SHIFT_PRESETS = {
+            "08:00-17:00": { startTime: "08:00", endTime: "17:00", label: "08:00 – 17:00" },
+            "09:00-18:00": { startTime: "09:00", endTime: "18:00", label: "09:00 – 18:00" },
+            "10:00-19:00": { startTime: "10:00", endTime: "19:00", label: "10:00 – 19:00" },
+            "11:00-20:00": { startTime: "11:00", endTime: "20:00", label: "11:00 – 20:00" },
+            "11:30-20:30": { startTime: "11:30", endTime: "20:30", label: "11:30 – 20:30" }
+        };
+
+        const $ = (id) => document.getElementById(id);
+
+        const initialToday = new Date();
+        let shiftsActiveYear = initialToday.getFullYear();
+        let shiftsActiveMonthIndex = initialToday.getMonth();
+        let selectedShiftDateKey = null;
+        let shifts = [];
+        let isShiftsMonthYearPopoverOpen = false;
+        let activeShiftsPopoverDateKey = null;
+
+        let firebaseAuth = null;
+        let firestoreDb = null;
+        let cloudReady = false;
+        let hasInitialCloudHydration = false;
+        let lastCloudError = "";
+        let unsubscribeCloud = null;
+
+        function cleanApiKey(rawKey) {
+            return String(rawKey || "")
+                .replace(/[\u200B-\u200D\uFEFF\s"']/g, "")
+                .trim();
+        }
+
+        let geminiApiKey = cleanApiKey(safeStorage.getItem(AI_KEY_STORAGE_KEY));
+        let geminiVoiceName = safeStorage.getItem(AI_VOICE_STORAGE_KEY) || "Aoede";
+        if (!VALID_VOICES.includes(geminiVoiceName)) geminiVoiceName = "Aoede";
+
+        // =========================================================================
+        // DATE, FISCAL WEEK & SHIFT HELPERS
+        // =========================================================================
+        function formatDateKey(dateObj) {
+            const y = dateObj.getFullYear();
+            const m = String(dateObj.getMonth() + 1).padStart(2, "0");
+            const d = String(dateObj.getDate()).padStart(2, "0");
+            return `${y}-${m}-${d}`;
+        }
+
+        function parseDateKey(dateKey) {
+            const [y, m, d] = String(dateKey || "2026-01-01").split("-").map(Number);
+            return new Date(y || 2026, (m || 1) - 1, d || 1);
+        }
+
+        function formatHumanDate(dateKey) {
+            const dt = parseDateKey(dateKey);
+            return `${WEEKDAYS_FULL[dt.getDay()]}, ${dt.getDate()} ${MONTHS_SHORT[dt.getMonth()]} ${dt.getFullYear()}`;
+        }
+
+        function formatShortDayDate(dateKey) {
+            const dt = parseDateKey(dateKey);
+            return `${WEEKDAYS_SHORT[dt.getDay()]} ${dt.getDate()} ${MONTHS_SHORT[dt.getMonth()]}`;
+        }
+
+        function getFiscalWeekNumber(mondayDate) {
+            const year = mondayDate.getFullYear();
+            const april1 = new Date(year, 3, 1);
+            const aprilOffset = (april1.getDay() + 6) % 7;
+            const fiscalStart = new Date(year, 3, 1 - aprilOffset);
+            if (mondayDate < fiscalStart) {
+                const prevApril1 = new Date(year - 1, 3, 1);
+                const prevOffset = (prevApril1.getDay() + 6) % 7;
+                const prevFiscalStart = new Date(year - 1, 3, 1 - prevOffset);
+                return Math.floor(Math.round((mondayDate - prevFiscalStart) / 86400000) / 7) + 1;
+            }
+            return Math.floor(Math.round((mondayDate - fiscalStart) / 86400000) / 7) + 1;
+        }
+
+        function escapeHtml(str) {
+            return String(str || "")
+                .replace(/&/g, "&amp;")
+                .replace(/</g, "&lt;")
+                .replace(/>/g, "&gt;")
+                .replace(/"/g, "&quot;")
+                .replace(/'/g, "&#39;");
+        }
+
+        let toastTimer = null;
+        function showToast(message, isError = false) {
+            const toast = $("status-toast");
+            const icon = $("status-toast-icon");
+            const msgEl = $("status-toast-msg");
+            if (!toast || !msgEl) return;
+            msgEl.textContent = message;
+            if (icon) {
+                icon.className = isError
+                    ? "fa-solid fa-circle-exclamation text-rose-400"
+                    : "fa-solid fa-circle-check text-emerald-400";
+            }
+            toast.classList.remove("hidden");
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => toast.classList.add("hidden"), 2800);
+        }
+
+        function updateSyncBadge(status, label) {
+            const dot = $("cloud-sync-dot");
+            const text = $("cloud-sync-text");
+            const pill = $("cloud-sync-pill");
+            if (text) text.textContent = label || "Local";
+            if (pill) {
+                pill.title = lastCloudError
+                    ? `Firebase sync status: ${lastCloudError}`
+                    : status === "cloud"
+                        ? "Synced with Firebase Cloud"
+                        : "Local browser storage";
+            }
+            if (dot) {
+                if (status === "cloud") dot.className = "w-1.5 h-1.5 rounded-full bg-emerald-500";
+                else if (status === "syncing") dot.className = "w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse";
+                else if (status === "error") dot.className = "w-1.5 h-1.5 rounded-full bg-rose-500";
+                else dot.className = "w-1.5 h-1.5 rounded-full bg-zinc-400";
+            }
+        }
+
+        function normalizeShiftItem(raw = {}) {
+            return {
+                id: raw.id || `sh_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+                date: raw.date || formatDateKey(new Date()),
+                startTime: raw.startTime || "09:00",
+                endTime: raw.endTime || "18:00",
+                label: String(raw.label || "").trim(),
+                color: raw.color === "amber" ? "amber" : "indigo",
+                recurrence: raw.recurrence || "none",
+                seriesId: raw.seriesId || null
+            };
+        }
+
+        function createShiftOccurrences(dateStr, startTime, endTime, label, recurrence, color = "indigo") {
+            const shiftColor = color === "amber" ? "amber" : "indigo";
+            if (!recurrence || recurrence === "none") {
+                return [normalizeShiftItem({ date: dateStr, startTime, endTime, label, color: shiftColor, recurrence: "none", seriesId: null })];
+            }
+            const seriesId = `shser_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+            const startObj = parseDateKey(dateStr);
+            const maxCount = recurrence === "daily" ? 7 : recurrence === "biweekly" ? 12 : 16;
+            const list = [];
+            for (let i = 0; i < maxCount; i++) {
+                const occ = new Date(startObj);
+                if (recurrence === "daily") occ.setDate(occ.getDate() + i);
+                else if (recurrence === "weekly") occ.setDate(occ.getDate() + i * 7);
+                else if (recurrence === "biweekly") occ.setDate(occ.getDate() + i * 14);
+                list.push(normalizeShiftItem({
+                    date: formatDateKey(occ),
+                    startTime,
+                    endTime,
+                    label,
+                    color: shiftColor,
+                    recurrence,
+                    seriesId
+                }));
+            }
+            return list;
+        }
+
+        function getShiftsForDate(dateKey) {
+            return shifts
+                .filter((sh) => sh.date === dateKey)
+                .sort((a, b) => a.startTime.localeCompare(b.startTime));
+        }
+
+        function formatShiftDisplayRange(sh) {
+            return `${sh.startTime} – ${sh.endTime}`;
+        }
+
+        // =========================================================================
+        // SHIFTS CALENDAR, ONE-TAP DAY POPOVER & ROTA SUMMARY
+        // =========================================================================
+        function closeShiftsDayPopover() {
+            const popover = $("shifts-day-popover");
+            if (popover) popover.classList.add("hidden");
+            activeShiftsPopoverDateKey = null;
+        }
+
+        function openShiftsDayPopover(dateKey, anchorEl) {
+            const popover = $("shifts-day-popover");
+            const dateLabel = $("shifts-popover-date-label");
+            if (!popover) return;
+
+            if (popover.parentElement !== document.body) {
+                document.body.appendChild(popover);
+            }
+
+            activeShiftsPopoverDateKey = dateKey;
+            if (dateLabel) dateLabel.textContent = formatShortDayDate(dateKey);
+
+            popover.classList.remove("hidden");
+            popover.style.visibility = "hidden";
+
+            const targetCell = anchorEl && document.body.contains(anchorEl)
+                ? anchorEl
+                : document.querySelector(`#shifts-days-grid [data-shift-date="${dateKey}"]`);
+
+            const popRect = popover.getBoundingClientRect();
+            const popW = popRect.width || 256;
+            const popH = popRect.height || 175;
+            const pad = 10;
+
+            if (targetCell) {
+                const rect = targetCell.getBoundingClientRect();
+                let left = rect.right + 8;
+                let top = rect.top;
+
+                if (left + popW > window.innerWidth - pad) {
+                    left = rect.left - popW - 8;
+                }
+                if (left < pad) {
+                    left = Math.max(pad, Math.min(rect.left, window.innerWidth - popW - pad));
+                    top = rect.bottom + 6;
+                    if (top + popH > window.innerHeight - pad) {
+                        top = Math.max(pad, rect.top - popH - 6);
+                    }
+                } else {
+                    top = Math.max(pad, Math.min(top, window.innerHeight - popH - pad));
+                }
+
+                popover.style.left = `${Math.round(left)}px`;
+                popover.style.top = `${Math.round(top)}px`;
+            } else {
+                popover.style.left = `${Math.max(pad, Math.round((window.innerWidth - popW) / 2))}px`;
+                popover.style.top = `${Math.max(pad, Math.round((window.innerHeight - popH) / 2))}px`;
+            }
+
+            popover.style.visibility = "visible";
+        }
+
+        function quickAssignShift(dateKey, presetKey) {
+            if (!dateKey) return;
+            if (presetKey === "custom") {
+                closeShiftsDayPopover();
+                openAddShiftModal(dateKey, "custom");
+                return;
+            }
+            const preset = SHIFT_PRESETS[presetKey];
+            if (!preset) return;
+
+            const existingIdx = shifts.findIndex((sh) => sh.date === dateKey && !sh.seriesId);
+            if (existingIdx !== -1) {
+                shifts[existingIdx] = {
+                    ...shifts[existingIdx],
+                    startTime: preset.startTime,
+                    endTime: preset.endTime
+                };
+            } else {
+                shifts.push(normalizeShiftItem({
+                    date: dateKey,
+                    startTime: preset.startTime,
+                    endTime: preset.endTime,
+                    label: "",
+                    recurrence: "none"
+                }));
+            }
+
+            selectedShiftDateKey = dateKey;
+            closeShiftsDayPopover();
+            commitAllData();
+            showToast(`Shift set: ${preset.label}`);
+        }
+
+        function renderShiftsCalendar() {
+            const monthDisplay = $("shifts-current-month-display");
+            const grid = $("shifts-days-grid");
+            if (!monthDisplay || !grid) return;
+
+            monthDisplay.textContent = `${MONTHS[shiftsActiveMonthIndex]} ${shiftsActiveYear}`;
+            grid.innerHTML = "";
+
+            const firstDay = new Date(shiftsActiveYear, shiftsActiveMonthIndex, 1);
+            const startOffset = (firstDay.getDay() + 6) % 7;
+            const gridStart = new Date(shiftsActiveYear, shiftsActiveMonthIndex, 1 - startOffset);
+
+            const lastDay = new Date(shiftsActiveYear, shiftsActiveMonthIndex + 1, 0);
+            const totalDaysNeeded = startOffset + lastDay.getDate();
+            const totalWeeks = Math.ceil(totalDaysNeeded / 7);
+            const todayKey = formatDateKey(new Date());
+
+            for (let w = 0; w < totalWeeks; w++) {
+                const weekMonday = new Date(gridStart);
+                weekMonday.setDate(gridStart.getDate() + w * 7);
+                const weekNum = getFiscalWeekNumber(weekMonday);
+
+                const wkCell = document.createElement("div");
+                wkCell.className = "week-num-cell border-r border-b border-zinc-200/70 bg-zinc-50/40 px-1 sm:px-0 text-[9.5px] sm:text-[11px] font-semibold text-zinc-400 flex items-start justify-center pt-2 select-none";
+                wkCell.textContent = `W${weekNum}`;
+                grid.appendChild(wkCell);
+
+                for (let d = 0; d < 7; d++) {
+                    const cellDate = new Date(weekMonday);
+                    cellDate.setDate(weekMonday.getDate() + d);
+                    const cellKey = formatDateKey(cellDate);
+                    const isCurrentMonth = cellDate.getMonth() === shiftsActiveMonthIndex;
+                    const isToday = cellKey === todayKey;
+                    const isSelected = cellKey === selectedShiftDateKey;
+
+                    const cell = document.createElement("div");
+                    cell.setAttribute("data-shift-date", cellKey);
+                    cell.className = [
+                        "day-cell border-r border-b border-zinc-200/70 p-0.5 sm:p-1.5 min-h-[82px] sm:min-h-[112px] flex flex-col gap-0.5 sm:gap-1 transition cursor-pointer relative",
+                        isCurrentMonth ? "bg-white hover:bg-indigo-50/35" : "bg-zinc-50/50 text-zinc-400 hover:bg-zinc-100/50",
+                        isSelected ? "ring-2 ring-inset ring-indigo-600/85 bg-indigo-50/25" : ""
+                    ].join(" ");
+
+                    cell.addEventListener("click", (e) => {
+                        e.stopPropagation();
+                        selectedShiftDateKey = cellKey;
+                        renderShiftsCalendar();
+                        openShiftsDayPopover(cellKey);
+                    });
+
+                    const headerRow = document.createElement("div");
+                    headerRow.className = "h-6 flex items-center justify-between px-0.5 flex-shrink-0";
+
+                    const dayBadge = document.createElement("span");
+                    dayBadge.textContent = cellDate.getDate();
+                    if (isToday) {
+                        dayBadge.className = "is-today-badge w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center shadow-2xs";
+                    } else {
+                        dayBadge.className = `w-6 h-6 rounded-full text-[11px] sm:text-xs font-semibold flex items-center justify-center ${
+                            isCurrentMonth ? "text-zinc-800" : "text-zinc-400"
+                        }`;
+                    }
+                    headerRow.appendChild(dayBadge);
+                    cell.appendChild(headerRow);
+
+                    const shiftsWrap = document.createElement("div");
+                    shiftsWrap.className = "flex flex-col gap-1 min-w-0 flex-1";
+                    const dayShifts = getShiftsForDate(cellKey);
+
+                    dayShifts.forEach((sh) => {
+                        const theme = getShiftTheme(sh);
+                        const pill = document.createElement("button");
+                        pill.type = "button";
+                        pill.className = `event-pill mobile-shift-pill w-full text-left px-1 sm:px-2 py-[3px] sm:py-1 rounded-[4px] sm:rounded-md border text-[8.5px] sm:text-[11px] font-semibold sm:font-medium leading-tight sm:truncate shadow-2xs transition cursor-pointer ${theme.pill}`;
+                        const timeRangeText = formatShiftDisplayRange(sh);
+                        const isSwapped = sh.color === "amber";
+                        if (sh.label) {
+                            pill.innerHTML = `<span class="block">${escapeHtml(timeRangeText)}</span><span class="block sm:inline font-medium opacity-95"><span class="hidden sm:inline"> · </span>${escapeHtml(sh.label)}</span>`;
+                        } else if (isSwapped) {
+                            pill.innerHTML = `<span class="block">${escapeHtml(timeRangeText)}</span><span class="block sm:inline font-medium opacity-90"><span class="hidden sm:inline"> · </span>Swap</span>`;
+                        } else {
+                            pill.textContent = timeRangeText;
+                        }
+                        pill.title = `${timeRangeText}${sh.label ? ` (${sh.label})` : ""}${isSwapped ? " — Swap / Change" : ""}`;
+
+                        pill.addEventListener("click", (e) => {
+                            e.stopPropagation();
+                            closeShiftsDayPopover();
+                            selectedShiftDateKey = cellKey;
+                            openEditShiftModal(sh.id);
+                        });
+
+                        shiftsWrap.appendChild(pill);
+                    });
+
+                    cell.appendChild(shiftsWrap);
+                    grid.appendChild(cell);
+                }
+            }
+
+            renderRotaOverviewCard();
+        }
+
+        function setShiftPresetSelection(presetKey) {
+            const key = presetKey || "09:00-18:00";
+            const hiddenInput = $("shift-preset-key");
+            const customWrap = $("shift-custom-time-wrap");
+            const startTimeInput = $("shift-start-time");
+            const endTimeInput = $("shift-end-time");
+
+            if (hiddenInput) hiddenInput.value = key;
+
+            document.querySelectorAll("#shift-preset-grid [data-shift-preset]").forEach((btn) => {
+                const isActive = btn.getAttribute("data-shift-preset") === key;
+                btn.className = isActive
+                    ? "py-2 px-2.5 rounded-xl border border-indigo-600 bg-indigo-600 text-white text-xs font-semibold transition text-center shadow-2xs"
+                    : "py-2 px-2.5 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-indigo-50/60 text-zinc-700 hover:text-indigo-700 text-xs font-semibold transition text-center";
+            });
+
+            if (key === "custom") {
+                customWrap?.classList.remove("hidden");
+            } else {
+                const preset = SHIFT_PRESETS[key] || SHIFT_PRESETS["09:00-18:00"];
+                if (startTimeInput) startTimeInput.value = preset.startTime;
+                if (endTimeInput) endTimeInput.value = preset.endTime;
+                customWrap?.classList.add("hidden");
+            }
+        }
+
+        function setShiftColorSelection(colorKey) {
+            const key = colorKey === "amber" ? "amber" : "indigo";
+            const hiddenInput = $("shift-color");
+            if (hiddenInput) hiddenInput.value = key;
+
+            document.querySelectorAll("#shift-color-grid [data-shift-color]").forEach((btn) => {
+                const btnColor = btn.getAttribute("data-shift-color");
+                const isActive = btnColor === key;
+                if (isActive && key === "indigo") {
+                    btn.className = "py-2 px-3 rounded-xl border border-indigo-600 bg-indigo-50 text-indigo-900 text-xs font-semibold transition inline-flex items-center justify-center gap-2 ring-2 ring-indigo-600/20";
+                } else if (isActive && key === "amber") {
+                    btn.className = "py-2 px-3 rounded-xl border border-amber-500 bg-amber-50 text-amber-950 text-xs font-semibold transition inline-flex items-center justify-center gap-2 ring-2 ring-amber-500/25";
+                } else {
+                    btn.className = "py-2 px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-600 text-xs font-semibold transition inline-flex items-center justify-center gap-2";
+                }
+            });
+        }
+
+        function openAddShiftModal(dateStr, initialPreset = "09:00-18:00") {
+            const defaultDate = dateStr || selectedShiftDateKey || formatDateKey(new Date());
+            $("shift-modal-title").textContent = "Add Shift";
+            $("shift-id").value = "";
+            $("shift-label").value = "";
+            $("shift-date").value = defaultDate;
+            $("shift-recurrence").value = "none";
+            $("shift-recurrence").disabled = false;
+            $("delete-shift-btn").classList.add("hidden");
+            setShiftColorSelection("indigo");
+
+            const preset = SHIFT_PRESETS[initialPreset];
+            if (preset) {
+                $("shift-start-time").value = preset.startTime;
+                $("shift-end-time").value = preset.endTime;
+            } else if (!$("shift-start-time").value) {
+                $("shift-start-time").value = "09:00";
+                $("shift-end-time").value = "18:00";
+            }
+
+            setShiftPresetSelection(initialPreset);
+            $("shift-modal")?.classList.remove("hidden");
+        }
+
+        function openEditShiftModal(shiftId) {
+            const sh = shifts.find((item) => item.id === shiftId);
+            if (!sh) return;
+            $("shift-modal-title").textContent = "Edit Shift";
+            $("shift-id").value = sh.id;
+            $("shift-label").value = sh.label || "";
+            $("shift-date").value = sh.date;
+            $("shift-recurrence").value = sh.recurrence || "none";
+            $("shift-recurrence").disabled = Boolean(sh.seriesId);
+            $("delete-shift-btn").classList.remove("hidden");
+            setShiftColorSelection(sh.color || "indigo");
+
+            $("shift-start-time").value = sh.startTime || "09:00";
+            $("shift-end-time").value = sh.endTime || "18:00";
+
+            const matchedPresetKey = Object.keys(SHIFT_PRESETS).find((k) => {
+                const p = SHIFT_PRESETS[k];
+                return p.startTime === sh.startTime && p.endTime === sh.endTime;
+            });
+            setShiftPresetSelection(matchedPresetKey || "custom");
+            $("shift-modal")?.classList.remove("hidden");
+        }
+
+        function closeShiftModal() {
+            $("shift-modal")?.classList.add("hidden");
+        }
+
+        function handleShiftFormSubmit(e) {
+            e.preventDefault();
+            const id = $("shift-id").value;
+            const dateStr = $("shift-date").value;
+            const label = $("shift-label").value.trim();
+            const recurrence = $("shift-recurrence").value || "none";
+            const presetKey = $("shift-preset-key").value;
+            const color = $("shift-color")?.value === "amber" ? "amber" : "indigo";
+
+            let startTime = $("shift-start-time").value || "09:00";
+            let endTime = $("shift-end-time").value || "18:00";
+            if (presetKey && presetKey !== "custom" && SHIFT_PRESETS[presetKey]) {
+                startTime = SHIFT_PRESETS[presetKey].startTime;
+                endTime = SHIFT_PRESETS[presetKey].endTime;
+            }
+
+            if (!dateStr) return;
+
+            if (id) {
+                const idx = shifts.findIndex((item) => item.id === id);
+                if (idx !== -1) {
+                    shifts[idx] = {
+                        ...shifts[idx],
+                        date: dateStr,
+                        startTime,
+                        endTime,
+                        label,
+                        color
+                    };
+                }
+                showToast("Shift updated");
+            } else {
+                const created = createShiftOccurrences(dateStr, startTime, endTime, label, recurrence, color);
+                shifts.push(...created);
+                selectedShiftDateKey = dateStr;
+                const dt = parseDateKey(dateStr);
+                shiftsActiveYear = dt.getFullYear();
+                shiftsActiveMonthIndex = dt.getMonth();
+                showToast(created.length > 1 ? `Added ${created.length} recurring shifts` : "Shift added");
+            }
+
+            closeShiftModal();
+            commitAllData();
+        }
+
+        function handleDeleteShiftClick() {
+            const id = $("shift-id").value;
+            if (!id) return;
+            shifts = shifts.filter((item) => item.id !== id);
+            closeShiftModal();
+            commitAllData();
+            showToast("Shift deleted");
+        }
+
+        function renderShiftsMonthYearPopover() {
+            const monthsGrid = $("shifts-picker-months-grid");
+            const yearsScroll = $("shifts-picker-years-scroll");
+            if (!monthsGrid || !yearsScroll) return;
+
+            monthsGrid.innerHTML = "";
+            MONTHS_SHORT.forEach((mName, idx) => {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isActive = idx === shiftsActiveMonthIndex;
+                btn.className = isActive
+                    ? "py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-2xs"
+                    : "py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition";
+                btn.textContent = mName;
+                btn.addEventListener("click", () => {
+                    shiftsActiveMonthIndex = idx;
+                    renderShiftsCalendar();
+                    renderShiftsMonthYearPopover();
+                });
+                monthsGrid.appendChild(btn);
+            });
+
+            yearsScroll.innerHTML = "";
+            for (let y = shiftsActiveYear - 6; y <= shiftsActiveYear + 8; y++) {
+                const btn = document.createElement("button");
+                btn.type = "button";
+                const isActive = y === shiftsActiveYear;
+                btn.className = isActive
+                    ? "w-full py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white text-center"
+                    : "w-full py-1.5 px-2.5 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 text-center transition";
+                btn.textContent = String(y);
+                btn.addEventListener("click", () => {
+                    shiftsActiveYear = y;
+                    renderShiftsCalendar();
+                    renderShiftsMonthYearPopover();
+                });
+                yearsScroll.appendChild(btn);
+            }
+        }
+
+        function toggleShiftsMonthYearPopover(forceState) {
+            const popover = $("shifts-month-year-popover");
+            const chevron = $("shifts-month-year-chevron");
+            if (!popover) return;
+            isShiftsMonthYearPopoverOpen = typeof forceState === "boolean" ? forceState : !isShiftsMonthYearPopoverOpen;
+            popover.classList.toggle("hidden", !isShiftsMonthYearPopoverOpen);
+            if (chevron) {
+                chevron.style.transform = isShiftsMonthYearPopoverOpen ? "rotate(180deg)" : "rotate(0deg)";
+            }
+            if (isShiftsMonthYearPopoverOpen) {
+                renderShiftsMonthYearPopover();
+            }
+        }
+
+        function renderRotaOverviewCard() {
+            const monthTitleEl = $("shifts-summary-month-title");
+            const listEl = $("shifts-summary-week-list");
+            if (!listEl) return;
+
+            const todayKey = formatDateKey(new Date());
+            if (monthTitleEl) {
+                monthTitleEl.textContent = formatHumanDate(todayKey);
+            }
+
+            const sortedAll = [...shifts].sort(
+                (a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime)
+            );
+
+            const todayShifts = sortedAll.filter((sh) => sh.date === todayKey);
+            const futureShifts = sortedAll.filter((sh) => sh.date > todayKey);
+            const nextShift = futureShifts.length > 0 ? futureShifts[0] : null;
+
+            listEl.innerHTML = "";
+
+            const createShiftRow = (badgeLabel, sh, isTodayItem) => {
+                const theme = getShiftTheme(sh);
+                const isSwapped = sh.color === "amber";
+                const row = document.createElement("div");
+                row.className = isTodayItem || isSwapped
+                    ? `flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border transition cursor-pointer ${theme.card}`
+                    : "flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-zinc-50/90 hover:bg-indigo-50/60 border border-zinc-200/70 transition cursor-pointer";
+                row.addEventListener("click", () => openEditShiftModal(sh.id));
+
+                const shiftPrimaryText = sh.label
+                    ? `${formatShiftDisplayRange(sh)} · ${sh.label}`
+                    : formatShiftDisplayRange(sh);
+                const subDateText = isTodayItem ? "Today" : formatShortDayDate(sh.date);
+                const displayBadge = isSwapped ? `${badgeLabel} · Swap` : badgeLabel;
+
+                row.innerHTML = `
+                    <div class="min-w-0">
+                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400"}">${escapeHtml(displayBadge)}</span>
+                        <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
+                            <span class="w-2 h-2 rounded-full ${theme.dot} flex-shrink-0"></span>
+                            <span class="text-xs font-bold text-zinc-950 truncate">${escapeHtml(shiftPrimaryText)}</span>
+                            <span class="text-[11px] text-zinc-500 flex-shrink-0">${escapeHtml(subDateText)}</span>
+                        </div>
+                    </div>
+                    <i class="fa-solid fa-pen text-[10px] text-zinc-300 flex-shrink-0"></i>
+                `;
+                return row;
+            };
+
+            if (todayShifts.length > 0) {
+                todayShifts.forEach((sh, i) => {
+                    listEl.appendChild(createShiftRow(i === 0 ? "Today's Shift" : "Today (Extra)", sh, true));
+                });
+            } else {
+                const emptyToday = document.createElement("div");
+                emptyToday.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80 flex items-center justify-between";
+                emptyToday.innerHTML = `
+                    <div>
+                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Today's Shift</span>
+                        <span class="block text-xs font-medium text-zinc-500 mt-0.5">Day off</span>
+                    </div>
+                `;
+                listEl.appendChild(emptyToday);
+            }
+
+            if (nextShift) {
+                listEl.appendChild(createShiftRow("Next Shift", nextShift, false));
+            } else {
+                const emptyNext = document.createElement("div");
+                emptyNext.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80";
+                emptyNext.innerHTML = `
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Next Shift</span>
+                    <span class="block text-xs font-medium text-zinc-500 mt-0.5">No upcoming shift scheduled</span>
+                `;
+                listEl.appendChild(emptyNext);
+            }
+        }
+
+        // =========================================================================
+        // PERSISTENCE & OPTIONAL FIREBASE CLOUD SYNC (NO LOCK SCREEN)
+        // =========================================================================
+        function loadLocalData() {
+            try {
+                const shiftsRaw = safeStorage.getItem(SHIFTS_STORAGE_KEY);
+                const parsedShifts = shiftsRaw ? JSON.parse(shiftsRaw) : [];
+                shifts = Array.isArray(parsedShifts) ? parsedShifts.map(normalizeShiftItem) : [];
+            } catch (err) {
+                console.error("Failed loading local shifts:", err);
+                shifts = [];
+            }
+        }
+
+        function saveLocalData() {
+            try {
+                safeStorage.setItem(SHIFTS_STORAGE_KEY, JSON.stringify(shifts));
+            } catch (err) {
+                console.error("Failed saving local shifts:", err);
+            }
+        }
+
+        function commitAllData() {
+            saveLocalData();
+            renderShiftsCalendar();
+            if (firestoreDb && cloudReady) {
+                pushDataToCloud();
+            }
+        }
+
+        function initFirebaseServices() {
+            try {
+                if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("YOUR_")) {
+                    return false;
+                }
+                const app = initializeApp(firebaseConfig);
+                firebaseAuth = getAuth(app);
+                firestoreDb = getFirestore(app);
+                return true;
+            } catch (err) {
+                console.warn("Firebase init skipped:", err);
+                return false;
+            }
+        }
+
+        function applyCloudPayload(data) {
+            if (!data || typeof data !== "object") return;
+            if (Array.isArray(data.shifts)) {
+                shifts = data.shifts.map(normalizeShiftItem);
+            }
+            if (typeof data.geminiApiKey === "string" && cleanApiKey(data.geminiApiKey)) {
+                geminiApiKey = cleanApiKey(data.geminiApiKey);
+                safeStorage.setItem(AI_KEY_STORAGE_KEY, geminiApiKey);
+            }
+            if (typeof data.geminiVoiceName === "string" && VALID_VOICES.includes(data.geminiVoiceName)) {
+                geminiVoiceName = data.geminiVoiceName;
+                safeStorage.setItem(AI_VOICE_STORAGE_KEY, geminiVoiceName);
+            }
+            saveLocalData();
+            renderShiftsCalendar();
+        }
+
+        function sanitizeForFirestore(obj) {
+            if (obj === null || typeof obj !== "object") {
+                return obj === undefined ? null : obj;
+            }
+            if (Array.isArray(obj)) {
+                return obj.map((item) => sanitizeForFirestore(item));
+            }
+            const clean = {};
+            for (const [key, val] of Object.entries(obj)) {
+                if (val !== undefined) {
+                    clean[key] = sanitizeForFirestore(val);
+                }
+            }
+            return clean;
+        }
+
+        async function startCloudListener() {
+            if (!firestoreDb) return;
+            const docRef = doc(firestoreDb, "planner_data", "ugg_knightsbridge_shared");
+            lastCloudError = "";
+            updateSyncBadge("syncing", "Syncing...");
+            if (unsubscribeCloud) {
+                unsubscribeCloud();
+                unsubscribeCloud = null;
+            }
+
+            try {
+                if (firebaseAuth && !firebaseAuth.currentUser) {
+                    await signInAnonymously(firebaseAuth);
+                }
+
+                const timeoutPromise = new Promise((_, reject) =>
+                    setTimeout(() => reject(new Error("firestore/unavailable-or-not-created")), 6000)
+                );
+
+                const initialSnap = await Promise.race([getDoc(docRef), timeoutPromise]);
+                hasInitialCloudHydration = true;
+                if (initialSnap.exists()) {
+                    applyCloudPayload(initialSnap.data());
+                }
+                cloudReady = true;
+                updateSyncBadge("cloud", "Cloud");
+
+                unsubscribeCloud = onSnapshot(docRef, (snap) => {
+                    if (snap.metadata.hasPendingWrites) return;
+                    if (snap.exists()) {
+                        applyCloudPayload(snap.data());
+                    }
+                    lastCloudError = "";
+                    cloudReady = true;
+                    updateSyncBadge("cloud", "Cloud");
+                }, (err) => {
+                    lastCloudError = err?.code || "Local";
+                    cloudReady = false;
+                    updateSyncBadge("local", `Local (${lastCloudError})`);
+                });
+            } catch (err) {
+                lastCloudError = err?.code || err?.message || "Local";
+                cloudReady = false;
+                updateSyncBadge("local", `Local (${lastCloudError})`);
+                showToast(`Firebase: ${lastCloudError}`, true);
+            }
+        }
+
+        async function pushDataToCloud() {
+            if (!firestoreDb || !hasInitialCloudHydration) return;
+            try {
+                updateSyncBadge("syncing", "Saving...");
+                const docRef = doc(firestoreDb, "planner_data", "ugg_knightsbridge_shared");
+                const payload = sanitizeForFirestore({
+                    shifts,
+                    geminiApiKey,
+                    geminiVoiceName,
+                    updatedAt: new Date().toISOString()
+                });
+                await setDoc(docRef, payload, { merge: true });
+                lastCloudError = "";
+                cloudReady = true;
+                updateSyncBadge("cloud", "Cloud");
+            } catch (err) {
+                lastCloudError = err?.code || "Write failed";
+                cloudReady = false;
+                updateSyncBadge("local", "Local");
+            }
+        }
+
+        // =========================================================================
+        // AI SHIFTS ASSISTANT & LIVE VOICE ENGINE
+        // =========================================================================
+        let liveSession = null;
+        let liveMicStream = null;
+        let liveAudioContext = null;
+        let livePlaybackContext = null;
+        let liveNextPlayTime = 0;
+        let liveIsMuted = false;
+        let liveIntentionalClose = false;
+        let activeStreamBubbles = { user: null, ai: null };
+        let speechRecognition = null;
+        let isDictating = false;
+
+        function appendAiTranscript(role, text, isStreamingChunk = false) {
+            const wrapper = $("ai-transcript-wrapper");
+            const list = $("ai-transcript-list");
+            if (!wrapper || !list || !text) return;
+            wrapper.classList.remove("hidden");
+
+            const isUser = role === "user";
+            const otherRole = isUser ? "ai" : "user";
+
+            if (isStreamingChunk) {
+                activeStreamBubbles[otherRole] = null;
+                let entry = activeStreamBubbles[role];
+                if (!entry || !list.contains(entry.wrapper)) {
+                    const item = document.createElement("div");
+                    item.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
+                    item.innerHTML = `
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
+                        <div class="max-w-[92%] px-3 py-2 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
+                            isUser ? "bg-zinc-950 text-white rounded-br-sm" : "bg-zinc-100 text-zinc-900 rounded-bl-sm"
+                        }"></div>
+                    `;
+                    list.appendChild(item);
+                    entry = { wrapper: item, bubble: item.querySelector("div"), rawText: "" };
+                    activeStreamBubbles[role] = entry;
+                }
+                entry.rawText += text;
+                entry.bubble.textContent = entry.rawText.trim();
+                list.scrollTop = list.scrollHeight;
+                return;
+            }
+
+            activeStreamBubbles.user = null;
+            activeStreamBubbles.ai = null;
+
+            const item = document.createElement("div");
+            item.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
+            item.innerHTML = `
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
+                <div class="max-w-[92%] px-3 py-2 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
+                    isUser ? "bg-zinc-950 text-white rounded-br-sm" : "bg-zinc-100 text-zinc-900 rounded-bl-sm"
+                }">${escapeHtml(text)}</div>
+            `;
+            list.appendChild(item);
+            list.scrollTop = list.scrollHeight;
+        }
+
+        function resetAiTranscriptStreams() {
+            activeStreamBubbles.user = null;
+            activeStreamBubbles.ai = null;
+        }
+
+        function buildFreshShiftsSnapshot() {
+            const todayKey = formatDateKey(new Date());
+            const sortedShifts = [...shifts]
+                .sort((a, b) => a.date.localeCompare(b.date) || a.startTime.localeCompare(b.startTime))
+                .map(({ id, date, startTime, endTime, label, color, recurrence }) => ({
+                    id,
+                    date,
+                    dayOfWeek: WEEKDAYS_FULL[parseDateKey(date).getDay()],
+                    startTime,
+                    endTime,
+                    label,
+                    color,
+                    recurrence
+                }));
+
+            return {
+                today: todayKey,
+                selectedShiftDate: selectedShiftDateKey || todayKey,
+                activeMonth: `${MONTHS[shiftsActiveMonthIndex]} ${shiftsActiveYear}`,
+                shifts: sortedShifts
+            };
+        }
+
+        function executeAiToolAction(name, args = {}) {
+            if (name === "get_shifts_state") {
+                return { ok: true, snapshot: buildFreshShiftsSnapshot() };
+            }
+
+            if (name === "manage_shift") {
+                const op = String(args.operation || "add").toLowerCase().trim();
+                const dateStr = String(args.date || selectedShiftDateKey || formatDateKey(new Date())).trim();
+
+                if (op === "delete" || op === "remove") {
+                    const before = shifts.length;
+                    if (args.deleteSeries && args.id) {
+                        const target = shifts.find((s) => s.id === args.id);
+                        if (target?.seriesId) {
+                            shifts = shifts.filter((s) => s.seriesId !== target.seriesId);
+                        } else {
+                            shifts = shifts.filter((s) => s.id !== args.id);
+                        }
+                    } else {
+                        shifts = shifts.filter((s) => !(s.date === dateStr && (!args.id || s.id === args.id)) && s.id !== args.id);
+                    }
+                    commitAllData();
+                    if (before !== shifts.length) showToast("Shift removed");
+                    return { ok: before !== shifts.length, deletedFromDate: dateStr, snapshot: buildFreshShiftsSnapshot() };
+                }
+
+                const startTime = args.startTime || "09:00";
+                const endTime = args.endTime || "18:00";
+                const isExplicitSwap = Boolean(args.isSwap === true || args.color === "amber");
+                const color = isExplicitSwap ? "amber" : "indigo";
+                const label = String(args.label || "").trim();
+                const recurrence = args.recurrence || "none";
+
+                if (op === "add" && recurrence && recurrence !== "none") {
+                    const created = createShiftOccurrences(dateStr, startTime, endTime, label, recurrence, color);
+                    shifts.push(...created);
+                    selectedShiftDateKey = dateStr;
+                    const dt = parseDateKey(dateStr);
+                    shiftsActiveYear = dt.getFullYear();
+                    shiftsActiveMonthIndex = dt.getMonth();
+                    commitAllData();
+                    showToast(`Added ${created.length} recurring shifts`);
+                    return { ok: true, createdCount: created.length, snapshot: buildFreshShiftsSnapshot() };
+                }
+
+                const existingIdx = args.id
+                    ? shifts.findIndex((s) => s.id === args.id)
+                    : shifts.findIndex((s) => s.date === dateStr);
+
+                if (existingIdx !== -1 && (op === "update" || op === "edit" || op === "swap" || !args.allowMultipleOnSameDay)) {
+                    const updatedColor = isExplicitSwap
+                        ? "amber"
+                        : args.color === "indigo" || args.isSwap === false || op === "add"
+                            ? "indigo"
+                            : shifts[existingIdx].color;
+                    shifts[existingIdx] = {
+                        ...shifts[existingIdx],
+                        date: args.newDate || dateStr,
+                        startTime: args.startTime || shifts[existingIdx].startTime,
+                        endTime: args.endTime || shifts[existingIdx].endTime,
+                        label: args.label !== undefined ? label : shifts[existingIdx].label,
+                        color: updatedColor
+                    };
+                    selectedShiftDateKey = shifts[existingIdx].date;
+                    const dt = parseDateKey(selectedShiftDateKey);
+                    shiftsActiveYear = dt.getFullYear();
+                    shiftsActiveMonthIndex = dt.getMonth();
+                    commitAllData();
+                    showToast("Shift updated");
+                } else {
+                    shifts.push(normalizeShiftItem({ date: dateStr, startTime, endTime, label, color }));
+                    selectedShiftDateKey = dateStr;
+                    const dt = parseDateKey(dateStr);
+                    shiftsActiveYear = dt.getFullYear();
+                    shiftsActiveMonthIndex = dt.getMonth();
+                    commitAllData();
+                    showToast(`Shift added (${startTime} – ${endTime})`);
+                }
+                return { ok: true, snapshot: buildFreshShiftsSnapshot() };
+            }
+
+            if (name === "manage_multiple_shifts") {
+                const list = Array.isArray(args.shifts) ? args.shifts : [];
+                if (!list.length) return { ok: false, error: "No shifts provided" };
+                let count = 0;
+                for (const item of list) {
+                    if (!item) continue;
+                    const res = executeAiToolAction("manage_shift", item);
+                    if (res?.ok) count++;
+                }
+                return { ok: count > 0, processedCount: count, snapshot: buildFreshShiftsSnapshot() };
+            }
+
+            if (name === "end_call") {
+                setTimeout(() => stopGeminiLiveCall(), 700);
+                return { ok: true, ending: true };
+            }
+
+            return { ok: false, error: `Unknown tool: ${name}` };
+        }
+
+        function parseAiStructuredJson(rawText) {
+            const cleaned = String(rawText || "")
+                .replace(/^```(?:json)?\s*/i, "")
+                .replace(/\s*```$/i, "")
+                .trim();
+            try {
+                return JSON.parse(cleaned);
+            } catch (_) {
+                const start = cleaned.indexOf("{");
+                const end = cleaned.lastIndexOf("}");
+                if (start !== -1 && end > start) {
+                    return JSON.parse(cleaned.slice(start, end + 1));
+                }
+                throw new Error("Could not parse AI JSON response");
+            }
+        }
+
+        async function handleAiTextCommand(promptText) {
+            const cleanPrompt = String(promptText || "").trim();
+            if (!cleanPrompt) return;
+
+            if (!geminiApiKey) {
+                appendAiTranscript("user", cleanPrompt);
+                appendAiTranscript("ai", "Please add your Gemini API Key in Settings (gear icon) first.");
+                return;
+            }
+
+            const submitBtn = $("ai-submit-btn");
+            if (submitBtn) {
+                submitBtn.disabled = true;
+                submitBtn.innerHTML = `<i class="fa-solid fa-spinner fa-spin text-xs"></i>`;
+            }
+            appendAiTranscript("user", cleanPrompt);
+
+            try {
+                const ai = new GoogleGenAI({ apiKey: geminiApiKey });
+                const snapshot = buildFreshShiftsSnapshot();
+                const todayHuman = formatHumanDate(snapshot.today);
+                const systemInstruction = `You are the UGG Knightsbridge Store Shifts AI Assistant.
+Today is ${todayHuman} (${snapshot.today}).
+Selected shift date is ${snapshot.selectedShiftDate}.
+Current shifts rota JSON:
+${JSON.stringify(snapshot)}
+
+Standard store shift presets are: 08:00-17:00, 09:00-18:00, 10:00-19:00, 11:00-20:00, and 11:30-20:30 (24-hour HH:MM format).
+
+Respond ONLY with a valid JSON object using this exact structure:
+{
+  "reply": "Clear, concise response in natural English",
+  "actions": [
+    {
+      "tool": "manage_shift",
+      "operation": "add" | "update" | "delete",
+      "id": "optional existing shift id when updating or deleting",
+      "date": "YYYY-MM-DD",
+      "newDate": "optional YYYY-MM-DD if moving a shift to another day",
+      "startTime": "HH:MM",
+      "endTime": "HH:MM",
+      "label": "optional role or note",
+      "color": "indigo | amber",
+      "isSwap": false,
+      "recurrence": "none | daily | weekly | biweekly"
+    }
+  ]
+}
+
+CRITICAL RULES:
+- Whenever the user asks to add, set, change, move, swap, or delete one or more shifts, populate the "actions" array with one "manage_shift" object per shift!
+- Always use 24-hour HH:MM format for startTime and endTime (e.g., "09:00", "18:00", "20:30").
+- ALWAYS default to "color": "indigo" and "isSwap": false for every shift unless the user explicitly says the word "swap" (or asks to mark it as a swap). Simply changing shift hours or moving a shift must stay "indigo".
+- Resolve relative dates ("today", "tomorrow", "next Monday", "this Friday", "28th") accurately into YYYY-MM-DD using Today = ${todayHuman} (${snapshot.today}).
+- If the user is only asking a question about their rota or hours, set "actions": [].`;
+
+                const candidateModels = ["gemini-2.5-flash", "gemini-2.0-flash", "gemini-3-flash-preview"];
+                let response = null;
+                let lastErr = null;
+
+                for (const modelName of candidateModels) {
+                    try {
+                        response = await ai.models.generateContent({
+                            model: modelName,
+                            contents: cleanPrompt,
+                            config: {
+                                systemInstruction,
+                                responseMimeType: "application/json"
+                            }
+                        });
+                        if (response?.text) break;
+                    } catch (err) {
+                        lastErr = err;
+                    }
+                }
+
+                if (!response?.text) {
+                    throw lastErr || new Error("No response from Gemini");
+                }
+
+                const parsed = parseAiStructuredJson(response.text);
+                const actionsList = Array.isArray(parsed.actions)
+                    ? parsed.actions
+                    : parsed.action
+                        ? [parsed.action]
+                        : [];
+
+                const actionErrors = [];
+                for (const act of actionsList) {
+                    if (!act) continue;
+                    const toolName = act.tool || act.action || "manage_shift";
+                    const toolParams = act.params && typeof act.params === "object" ? { ...act, ...act.params } : act;
+                    if (toolName === "none") continue;
+                    const res = executeAiToolAction(toolName, toolParams);
+                    if (!res?.ok && res?.error) {
+                        actionErrors.push(res.error);
+                    }
+                }
+
+                if (actionErrors.length > 0 && actionsList.length === actionErrors.length) {
+                    appendAiTranscript("ai", `I couldn't complete that: ${actionErrors.join("; ")}`);
+                } else {
+                    appendAiTranscript("ai", parsed.reply || "Done.");
+                }
+            } catch (err) {
+                console.error("AI text command failed:", err);
+                appendAiTranscript("ai", `Error: ${err?.message || "Could not reach Gemini"}`);
+            } finally {
+                if (submitBtn) {
+                    submitBtn.disabled = false;
+                    submitBtn.innerHTML = `<i class="fa-solid fa-arrow-up text-xs"></i>`;
+                }
+            }
+        }
+
+        function toggleSpeechDictation() {
+            const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRec) {
+                showToast("Speech dictation is not supported in this browser", true);
+                return;
+            }
+            if (isDictating && speechRecognition) {
+                speechRecognition.stop();
+                return;
+            }
+            const rec = new SpeechRec();
+            rec.lang = "en-GB";
+            rec.interimResults = false;
+            speechRecognition = rec;
+
+            rec.onstart = () => {
+                isDictating = true;
+                $("ai-voice-icon")?.classList.replace("fi-rr-microphone", "fi-sr-microphone");
+                $("ai-voice-btn")?.classList.add("text-rose-600");
+            };
+            rec.onresult = (event) => {
+                const transcript = event.results?.[0]?.[0]?.transcript || "";
+                if (transcript && $("ai-command-input")) {
+                    $("ai-command-input").value = transcript;
+                    $("ai-command-form")?.dispatchEvent(new Event("submit", { cancelable: true }));
+                }
+            };
+            rec.onerror = () => {
+                isDictating = false;
+                $("ai-voice-icon")?.classList.replace("fi-sr-microphone", "fi-rr-microphone");
+                $("ai-voice-btn")?.classList.remove("text-rose-600");
+            };
+            rec.onend = () => {
+                isDictating = false;
+                $("ai-voice-icon")?.classList.replace("fi-sr-microphone", "fi-rr-microphone");
+                $("ai-voice-btn")?.classList.remove("text-rose-600");
+            };
+            rec.start();
+        }
+
+        function playPcm24kChunk(base64Pcm) {
+            try {
+                if (!livePlaybackContext) {
+                    livePlaybackContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 24000 });
+                    liveNextPlayTime = livePlaybackContext.currentTime;
+                }
+                if (livePlaybackContext.state === "suspended") {
+                    livePlaybackContext.resume();
+                }
+                const binary = atob(base64Pcm);
+                const bytes = new Uint8Array(binary.length);
+                for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+                const int16 = new Int16Array(bytes.buffer);
+                const float32 = new Float32Array(int16.length);
+                for (let i = 0; i < int16.length; i++) float32[i] = int16[i] / 32768;
+
+                const audioBuf = livePlaybackContext.createBuffer(1, float32.length, 24000);
+                audioBuf.getChannelData(0).set(float32);
+
+                const src = livePlaybackContext.createBufferSource();
+                src.buffer = audioBuf;
+                src.connect(livePlaybackContext.destination);
+
+                const startAt = Math.max(livePlaybackContext.currentTime, liveNextPlayTime);
+                src.start(startAt);
+                liveNextPlayTime = startAt + audioBuf.duration;
+            } catch (err) {
+                console.warn("Playback chunk error:", err);
+            }
+        }
+
+        function toggleLiveVoiceMute() {
+            liveIsMuted = !liveIsMuted;
+            const icon = $("live-call-mute-icon");
+            if (icon) {
+                icon.className = liveIsMuted
+                    ? "fa-solid fa-microphone-slash text-[11px] text-rose-400"
+                    : "fa-solid fa-microphone text-[11px]";
+            }
+            const statusEl = $("live-call-status");
+            if (statusEl) statusEl.textContent = liveIsMuted ? "Muted" : "Listening...";
+        }
+
+        async function startGeminiLiveCall() {
+            if (!geminiApiKey) {
+                showToast("Add your Gemini API Key in Settings first", true);
+                $("settings-modal")?.classList.remove("hidden");
+                return;
+            }
+            if (liveSession) return;
+
+            const panel = $("live-call-panel");
+            const statusEl = $("live-call-status");
+            panel?.classList.remove("hidden");
+            $("ai-transcript-wrapper")?.classList.remove("hidden");
+            if (statusEl) statusEl.textContent = "Connecting...";
+            liveIsMuted = false;
+
+            try {
+                liveMicStream = await navigator.mediaDevices.getUserMedia({
+                    audio: { channelCount: 1, sampleRate: 16000, echoCancellation: true, noiseSuppression: true }
+                });
+
+                const ai = new GoogleGenAI({ apiKey: geminiApiKey });
+                const snapshot = buildFreshShiftsSnapshot();
+                const todayHuman = formatHumanDate(snapshot.today);
+
+                const liveConfig = {
+                    responseModalities: [Modality.AUDIO],
+                    speechConfig: {
+                        voiceConfig: { prebuiltVoiceConfig: { voiceName: geminiVoiceName } }
+                    },
+                    inputAudioTranscription: {},
+                    outputAudioTranscription: {},
+                    systemInstruction: `You are the UGG Knightsbridge Store Shifts Live Voice Assistant.
+CRITICAL LANGUAGE RULE: The user is ALWAYS speaking English. Both your spoken responses and all speech-to-text transcripts (input and output) MUST be strictly in English using the standard Latin alphabet only. Never transcribe or respond in Welsh, Spanish, Portuguese, French, or any other non-English language.
+Speak concisely in English. Today is ${todayHuman} (${snapshot.today}).
+Selected shift date is ${snapshot.selectedShiftDate}. Current shifts rota JSON: ${JSON.stringify(snapshot)}.
+Use tools to read, add, update, swap, or delete shifts. Always use 24-hour HH:MM format (08:00-17:00, 09:00-18:00, 10:00-19:00, 11:00-20:00, 11:30-20:30, or custom times). ALWAYS use color "indigo" and isSwap: false by default—ONLY set color "amber" and isSwap: true if the user explicitly says it is a "swap".
+Stay connected and keep listening between turns until the user explicitly asks to end the call or says goodbye. Call get_shifts_state if you need to verify shift IDs before updating or deleting. Call end_call only when the user explicitly says goodbye, "that's it", or asks to hang up.`,
+                    tools: [{
+                        functionDeclarations: [
+                            { name: "get_shifts_state", description: "Fetch the latest shifts rota.", parameters: { type: Type.OBJECT, properties: {} } },
+                            {
+                                name: "manage_shift",
+                                description: "Add, update, swap, or delete a work shift.",
+                                parameters: {
+                                    type: Type.OBJECT,
+                                    properties: {
+                                        operation: { type: Type.STRING, description: "add, update, or delete" },
+                                        id: { type: Type.STRING },
+                                        date: { type: Type.STRING, description: "YYYY-MM-DD" },
+                                        newDate: { type: Type.STRING, description: "Optional new YYYY-MM-DD" },
+                                        startTime: { type: Type.STRING, description: "24h HH:MM" },
+                                        endTime: { type: Type.STRING, description: "24h HH:MM" },
+                                        label: { type: Type.STRING },
+                                        color: { type: Type.STRING, description: "indigo or amber" },
+                                        isSwap: { type: Type.BOOLEAN },
+                                        recurrence: { type: Type.STRING, description: "none, daily, weekly, or biweekly" }
+                                    },
+                                    required: ["date"]
+                                }
+                            },
+                            {
+                                name: "manage_multiple_shifts",
+                                description: "Add, update, or delete multiple shifts at once.",
+                                parameters: {
+                                    type: Type.OBJECT,
+                                    properties: {
+                                        shifts: {
+                                            type: Type.ARRAY,
+                                            items: {
+                                                type: Type.OBJECT,
+                                                properties: {
+                                                    operation: { type: Type.STRING },
+                                                    date: { type: Type.STRING },
+                                                    startTime: { type: Type.STRING },
+                                                    endTime: { type: Type.STRING },
+                                                    label: { type: Type.STRING },
+                                                    color: { type: Type.STRING },
+                                                    isSwap: { type: Type.BOOLEAN }
+                                                },
+                                                required: ["date"]
+                                            }
+                                        }
+                                    },
+                                    required: ["shifts"]
+                                }
+                            },
+                            { name: "end_call", description: "End the voice call.", parameters: { type: Type.OBJECT, properties: {} } }
+                        ]
+                    }]
+                };
+
+                const sessionPromise = ai.live.connect({
+                    model: "gemini-3.1-flash-live-preview",
+                    config: liveConfig,
+                    callbacks: {
+                        onopen: () => {
+                            if (statusEl) statusEl.textContent = liveIsMuted ? "Muted" : "Listening...";
+                        },
+                        onmessage: (msg) => {
+                            if (msg?.serverContent?.interrupted) {
+                                liveNextPlayTime = livePlaybackContext ? livePlaybackContext.currentTime : 0;
+                                resetAiTranscriptStreams();
+                            }
+                            const parts = msg?.serverContent?.modelTurn?.parts || [];
+                            for (const p of parts) {
+                                if (p?.inlineData?.data) {
+                                    playPcm24kChunk(p.inlineData.data);
+                                }
+                            }
+                            if (msg?.serverContent?.inputTranscription?.text) {
+                                appendAiTranscript("user", msg.serverContent.inputTranscription.text, true);
+                            }
+                            if (msg?.serverContent?.outputTranscription?.text) {
+                                appendAiTranscript("ai", msg.serverContent.outputTranscription.text, true);
+                            }
+                            if (msg?.serverContent?.turnComplete) {
+                                resetAiTranscriptStreams();
+                            }
+                            const calls = msg?.toolCall?.functionCalls || [];
+                            if (calls.length > 0) {
+                                resetAiTranscriptStreams();
+                                sessionPromise.then((sess) => {
+                                    if (!sess || liveIntentionalClose) return;
+                                    const responses = calls.map((fc) => ({
+                                        id: fc.id,
+                                        name: fc.name,
+                                        response: executeAiToolAction(fc.name, fc.args || {})
+                                    }));
+                                    try {
+                                        sess.sendToolResponse({ functionResponses: responses });
+                                    } catch (toolErr) {
+                                        console.warn("Tool response send skipped:", toolErr);
+                                    }
+                                });
+                            }
+                        },
+                        onclose: () => {
+                            if (liveIntentionalClose) {
+                                stopGeminiLiveCall();
+                                return;
+                            }
+                            stopGeminiLiveCall();
+                            showToast("Voice session ended — tap Live Voice to reconnect", true);
+                        },
+                        onerror: (err) => {
+                            console.error("Live Voice error:", err);
+                            if (liveIntentionalClose) return;
+                            stopGeminiLiveCall();
+                            showToast(`Voice error: ${err?.message || "Connection interrupted"}`, true);
+                        }
+                    }
+                });
+
+                liveIntentionalClose = false;
+                liveSession = await sessionPromise;
+
+                liveAudioContext = new (window.AudioContext || window.webkitAudioContext)({ sampleRate: 16000 });
+                if (liveAudioContext.state === "suspended") {
+                    await liveAudioContext.resume();
+                }
+                const source = liveAudioContext.createMediaStreamSource(liveMicStream);
+                const processor = liveAudioContext.createScriptProcessor(4096, 1, 1);
+                processor.onaudioprocess = (e) => {
+                    if (!liveSession || liveIsMuted || liveIntentionalClose) return;
+                    const input = e.inputBuffer.getChannelData(0);
+                    const pcm16 = new Int16Array(input.length);
+                    for (let i = 0; i < input.length; i++) {
+                        const s = Math.max(-1, Math.min(1, input[i]));
+                        pcm16[i] = s < 0 ? s * 0x8000 : s * 0x7FFF;
+                    }
+                    const bytes = new Uint8Array(pcm16.buffer);
+                    let bin = "";
+                    for (let i = 0; i < bytes.byteLength; i++) bin += String.fromCharCode(bytes[i]);
+                    try {
+                        liveSession.sendRealtimeInput({
+                            audio: { data: btoa(bin), mimeType: "audio/pcm;rate=16000" }
+                        });
+                    } catch (_) { }
+                };
+                source.connect(processor);
+                processor.connect(liveAudioContext.destination);
+            } catch (err) {
+                console.error("Failed starting Live Voice:", err);
+                stopGeminiLiveCall();
+                showToast(`Voice error: ${err?.message || "Mic unavailable"}`, true);
+            }
+        }
+
+        function stopGeminiLiveCall() {
+            liveIntentionalClose = true;
+            const activeSess = liveSession;
+            liveSession = null;
+            if (activeSess) {
+                try { activeSess.close(); } catch (_) { }
+            }
+            if (liveMicStream) {
+                liveMicStream.getTracks().forEach((t) => t.stop());
+                liveMicStream = null;
+            }
+            if (liveAudioContext) {
+                try { liveAudioContext.close(); } catch (_) { }
+                liveAudioContext = null;
+            }
+            if (livePlaybackContext) {
+                try { livePlaybackContext.close(); } catch (_) { }
+                livePlaybackContext = null;
+            }
+            liveNextPlayTime = 0;
+            resetAiTranscriptStreams();
+            $("live-call-panel")?.classList.add("hidden");
+        }
+
+        async function previewSelectedAiVoice() {
+            const voiceSelect = $("ai-voice-select");
+            const chosenVoice = voiceSelect?.value || geminiVoiceName;
+            const tempKey = cleanApiKey($("ai-api-key-input")?.value) || geminiApiKey;
+            if (!tempKey) {
+                showToast("Enter your Gemini API key first", true);
+                return;
+            }
+            const labelEl = $("preview-ai-voice-label");
+            if (labelEl) labelEl.textContent = "Playing...";
+            try {
+                const ai = new GoogleGenAI({ apiKey: tempKey });
+                const res = await ai.models.generateContent({
+                    model: "gemini-2.5-flash-preview-tts",
+                    contents: [{ parts: [{ text: `Hi! I'm ${chosenVoice}, ready to help with your UGG Knightsbridge shifts.` }] }],
+                    config: {
+                        responseModalities: [Modality.AUDIO],
+                        speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: chosenVoice } } }
+                    }
+                });
+                const audioData = res?.candidates?.[0]?.content?.parts?.[0]?.inlineData?.data;
+                if (audioData) playPcm24kChunk(audioData);
+            } catch (err) {
+                showToast(`Voice preview failed: ${err?.message || "Error"}`, true);
+            } finally {
+                if (labelEl) labelEl.textContent = "Preview";
+            }
+        }
+
+        // =========================================================================
+        // APP BOOTSTRAP & EVENT WIRING
+        // =========================================================================
+        function initApp() {
+            loadLocalData();
+            selectedShiftDateKey = formatDateKey(new Date());
+
+            if (initFirebaseServices()) {
+                startCloudListener();
+            } else {
+                updateSyncBadge("local", "Local");
+            }
+
+            // Sync Status Pill
+            $("cloud-sync-pill")?.addEventListener("click", () => {
+                if (firestoreDb) {
+                    startCloudListener();
+                } else {
+                    showToast("Using local storage");
+                }
+            });
+
+            // Shifts Navigation, Popover & Modal
+            $("shifts-prev-month-btn")?.addEventListener("click", () => {
+                shiftsActiveMonthIndex--;
+                if (shiftsActiveMonthIndex < 0) { shiftsActiveMonthIndex = 11; shiftsActiveYear--; }
+                closeShiftsDayPopover();
+                renderShiftsCalendar();
+            });
+            $("shifts-next-month-btn")?.addEventListener("click", () => {
+                shiftsActiveMonthIndex++;
+                if (shiftsActiveMonthIndex > 11) { shiftsActiveMonthIndex = 0; shiftsActiveYear++; }
+                closeShiftsDayPopover();
+                renderShiftsCalendar();
+            });
+            $("shifts-today-btn")?.addEventListener("click", () => {
+                const now = new Date();
+                shiftsActiveYear = now.getFullYear();
+                shiftsActiveMonthIndex = now.getMonth();
+                selectedShiftDateKey = formatDateKey(now);
+                closeShiftsDayPopover();
+                renderShiftsCalendar();
+            });
+            $("shifts-month-year-picker-trigger")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                toggleShiftsMonthYearPopover();
+            });
+            $("shifts-picker-jump-today-btn")?.addEventListener("click", () => {
+                const now = new Date();
+                shiftsActiveYear = now.getFullYear();
+                shiftsActiveMonthIndex = now.getMonth();
+                selectedShiftDateKey = formatDateKey(now);
+                toggleShiftsMonthYearPopover(false);
+                renderShiftsCalendar();
+            });
+
+            $("close-shifts-popover-btn")?.addEventListener("click", (e) => {
+                e.stopPropagation();
+                closeShiftsDayPopover();
+            });
+            document.querySelectorAll("#shifts-day-popover [data-quick-shift]").forEach((btn) => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    quickAssignShift(activeShiftsPopoverDateKey, btn.getAttribute("data-quick-shift"));
+                });
+            });
+
+            $("selected-shifts-add-btn")?.addEventListener("click", () => openAddShiftModal(selectedShiftDateKey));
+            $("close-shift-modal-btn")?.addEventListener("click", closeShiftModal);
+            $("cancel-shift-modal-btn")?.addEventListener("click", closeShiftModal);
+            $("shift-form")?.addEventListener("submit", handleShiftFormSubmit);
+            $("delete-shift-btn")?.addEventListener("click", handleDeleteShiftClick);
+
+            document.querySelectorAll("#shift-preset-grid [data-shift-preset]").forEach((btn) => {
+                btn.addEventListener("click", () => setShiftPresetSelection(btn.getAttribute("data-shift-preset")));
+            });
+            document.querySelectorAll("#shift-color-grid [data-shift-color]").forEach((btn) => {
+                btn.addEventListener("click", () => setShiftColorSelection(btn.getAttribute("data-shift-color")));
+            });
+
+            // AI Assistant & Live Voice
+            $("ai-command-form")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const inp = $("ai-command-input");
+                const val = inp?.value || "";
+                if (inp) inp.value = "";
+                handleAiTextCommand(val);
+            });
+            $("ai-voice-btn")?.addEventListener("click", toggleSpeechDictation);
+            $("ai-transcript-clear-btn")?.addEventListener("click", () => {
+                resetAiTranscriptStreams();
+                const list = $("ai-transcript-list");
+                if (list) list.innerHTML = "";
+                $("ai-transcript-wrapper")?.classList.add("hidden");
+            });
+            $("ai-live-call-btn")?.addEventListener("click", startGeminiLiveCall);
+            $("live-call-mute-btn")?.addEventListener("click", toggleLiveVoiceMute);
+            $("live-call-end-btn")?.addEventListener("click", stopGeminiLiveCall);
+
+            // Settings & JSON Export/Import
+            $("settings-btn")?.addEventListener("click", () => {
+                if ($("ai-voice-select")) $("ai-voice-select").value = geminiVoiceName;
+                if ($("ai-api-key-input")) $("ai-api-key-input").value = geminiApiKey;
+                $("settings-modal")?.classList.remove("hidden");
+            });
+            $("close-settings-modal-btn")?.addEventListener("click", () => $("settings-modal")?.classList.add("hidden"));
+            $("cancel-settings-btn")?.addEventListener("click", () => $("settings-modal")?.classList.add("hidden"));
+            $("preview-ai-voice-btn")?.addEventListener("click", previewSelectedAiVoice);
+            $("clear-ai-key-btn")?.addEventListener("click", () => {
+                geminiApiKey = "";
+                safeStorage.removeItem(AI_KEY_STORAGE_KEY);
+                if ($("ai-api-key-input")) $("ai-api-key-input").value = "";
+                commitAllData();
+                showToast("API key removed");
+            });
+            $("settings-form")?.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const voiceVal = $("ai-voice-select")?.value;
+                if (voiceVal && VALID_VOICES.includes(voiceVal)) {
+                    geminiVoiceName = voiceVal;
+                    safeStorage.setItem(AI_VOICE_STORAGE_KEY, geminiVoiceName);
+                }
+                const keyVal = cleanApiKey($("ai-api-key-input")?.value);
+                geminiApiKey = keyVal;
+                if (keyVal) safeStorage.setItem(AI_KEY_STORAGE_KEY, keyVal);
+                else safeStorage.removeItem(AI_KEY_STORAGE_KEY);
+
+                $("settings-modal")?.classList.add("hidden");
+                commitAllData();
+                showToast("Settings saved");
+            });
+
+            $("save-backup-btn")?.addEventListener("click", () => {
+                const payload = JSON.stringify({ shifts, exportedAt: new Date().toISOString() }, null, 2);
+                const blob = new Blob([payload], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = `ugg-knightsbridge-shifts-${formatDateKey(new Date())}.json`;
+                a.click();
+                URL.revokeObjectURL(url);
+                showToast("Shifts backup downloaded");
+            });
+
+            $("restore-file-input")?.addEventListener("change", (e) => {
+                const file = e.target.files?.[0];
+                if (!file) return;
+                const reader = new FileReader();
+                reader.onload = () => {
+                    try {
+                        const imported = JSON.parse(String(reader.result || "{}"));
+                        const list = Array.isArray(imported) ? imported : imported.shifts;
+                        if (!Array.isArray(list)) throw new Error("Invalid shifts backup");
+                        shifts = list.map(normalizeShiftItem);
+                        commitAllData();
+                        $("settings-modal")?.classList.add("hidden");
+                        showToast(`Restored ${shifts.length} shift(s)`);
+                    } catch (_) {
+                        showToast("Invalid backup JSON file", true);
+                    }
+                };
+                reader.readAsText(file);
+                e.target.value = "";
+            });
+
+            // Global click dismissal for popovers
+            document.addEventListener("click", (e) => {
+                const pop = $("shifts-day-popover");
+                if (pop && !pop.classList.contains("hidden") && !pop.contains(e.target)) {
+                    closeShiftsDayPopover();
+                }
+                const sPop = $("shifts-month-year-popover");
+                const sTrig = $("shifts-month-year-picker-trigger");
+                if (isShiftsMonthYearPopoverOpen && sPop && !sPop.contains(e.target) && !sTrig?.contains(e.target)) {
+                    toggleShiftsMonthYearPopover(false);
+                }
+            });
+
+            renderShiftsCalendar();
+        }
+
+        window.addEventListener("DOMContentLoaded", initApp);
+    </script>
+</body>
+
+</html>
