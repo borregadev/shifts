@@ -220,16 +220,16 @@
                 display: flex !important;
                 flex-direction: column !important;
                 align-items: flex-start !important;
-                gap: 1px !important;
+                gap: 1.5px !important;
                 white-space: normal !important;
                 overflow: visible !important;
                 text-overflow: clip !important;
                 word-break: normal !important;
                 overflow-wrap: break-word !important;
-                padding: 3px 5px !important;
-                border-radius: 5px !important;
-                line-height: 1.2 !important;
-                font-size: 8.5px !important;
+                padding: 4px 5px !important;
+                border-radius: 6px !important;
+                line-height: 1.22 !important;
+                font-size: 10.5px !important;
                 font-weight: 600 !important;
                 letter-spacing: -0.01em !important;
             }
@@ -321,10 +321,10 @@
                     <i class="fa-regular fa-clock text-sm sm:text-base"></i>
                 </div>
                 <div class="flex-shrink-0 flex items-center">
-                    <h1 class="text-[13px] sm:text-base font-bold text-zinc-950 tracking-tight whitespace-nowrap">UGG Knightsbridge</h1>
+                    <h1 class="text-[15px] sm:text-base font-bold text-zinc-950 tracking-tight whitespace-nowrap">UGG Knightsbridge</h1>
                 </div>
                 <button type="button" id="cloud-sync-pill"
-                    class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/80 text-[11px] font-medium text-zinc-600 transition flex-shrink-0"
+                    class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/80 text-xs font-medium text-zinc-600 transition flex-shrink-0"
                     title="Storage sync status">
                     <span id="cloud-sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0"></span>
                     <span id="cloud-sync-text" class="hidden sm:inline truncate">Local</span>
@@ -334,7 +334,7 @@
             <!-- Right Actions -->
             <div class="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
                 <button type="button" id="google-auth-btn"
-                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 h-8 sm:h-9 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200/90 text-[11px] sm:text-xs font-semibold text-zinc-800 shadow-2xs transition flex-shrink-0"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 h-9 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200/90 text-xs font-semibold text-zinc-800 shadow-2xs transition flex-shrink-0"
                     title="Sign in with Google to sync your shifts">
                     <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
@@ -347,7 +347,7 @@
                 </button>
                 <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80 gap-0.5 flex-shrink-0">
                     <button type="button" id="settings-btn"
-                        class="w-7 sm:w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
+                        class="w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
                         title="Settings & Backup">
                         <i class="fa-solid fa-gear text-xs w-3.5 text-center"></i>
                         <span class="hidden lg:inline">Settings</span>
@@ -371,7 +371,7 @@
                         <div class="flex items-center gap-2.5 flex-wrap">
                             <div class="relative">
                                 <button type="button" id="shifts-month-year-picker-trigger"
-                                    class="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-950 tracking-tight hover:bg-zinc-100/80 px-2.5 py-1.5 -ml-2.5 rounded-xl transition">
+                                    class="inline-flex items-center gap-2 text-lg font-bold text-zinc-950 tracking-tight hover:bg-zinc-100/80 px-2.5 py-1.5 -ml-2.5 rounded-xl transition">
                                     <span id="shifts-current-month-display">November 2026</span>
                                     <i id="shifts-month-year-chevron"
                                         class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
@@ -405,7 +405,7 @@
                                 <i class="fa-solid fa-chevron-left text-xs"></i>
                             </button>
                             <button type="button" id="shifts-today-btn"
-                                class="px-3 h-8 rounded-lg text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:bg-white transition">
+                                class="px-3 h-8 rounded-lg text-xs sm:text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:bg-white transition">
                                 Today
                             </button>
                             <button type="button" id="shifts-next-month-btn"
@@ -418,42 +418,42 @@
 
                     <!-- Quick One-Tap Shift Preset Popover (Opens on Day Click) -->
                     <div id="shifts-day-popover"
-                        class="hidden no-print fixed z-[80] w-64 bg-white rounded-2xl shadow-float border border-indigo-200/90 p-3 space-y-2.5">
+                        class="hidden no-print fixed z-[80] w-72 sm:w-64 bg-white rounded-2xl shadow-float border border-indigo-200/90 p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-100">
                             <div class="min-w-0">
-                                <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-indigo-600">Add Shift</span>
-                                <span id="shifts-popover-date-label" class="block text-xs font-bold text-zinc-950 truncate">Thu 26 Nov</span>
+                                <span class="block text-[10.5px] font-semibold uppercase tracking-wider text-indigo-600">Add Shift</span>
+                                <span id="shifts-popover-date-label" class="block text-sm font-bold text-zinc-950 truncate">Thu 26 Nov</span>
                             </div>
                             <button type="button" id="close-shifts-popover-btn"
-                                class="w-6 h-6 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 flex items-center justify-center transition flex-shrink-0"
+                                class="w-7 h-7 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 flex items-center justify-center transition flex-shrink-0"
                                 title="Close">
                                 <i class="fa-solid fa-xmark text-xs"></i>
                             </button>
                         </div>
-                        <div class="grid grid-cols-2 gap-1.5">
+                        <div class="grid grid-cols-2 gap-2">
                             <button type="button" data-quick-shift="08:00-17:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2.5 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-xs font-semibold transition text-center">
                                 08:00 – 17:00
                             </button>
                             <button type="button" data-quick-shift="09:00-18:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2.5 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-xs font-semibold transition text-center">
                                 09:00 – 18:00
                             </button>
                             <button type="button" data-quick-shift="10:00-19:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2.5 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-xs font-semibold transition text-center">
                                 10:00 – 19:00
                             </button>
                             <button type="button" data-quick-shift="11:00-20:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2.5 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-xs font-semibold transition text-center">
                                 11:00 – 20:00
                             </button>
                             <button type="button" data-quick-shift="11:30-20:30"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2.5 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-xs font-semibold transition text-center">
                                 11:30 – 20:30
                             </button>
                             <button type="button" data-quick-shift="custom"
-                                class="px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 text-[11px] font-semibold transition inline-flex items-center justify-center gap-1">
-                                <i class="fa-solid fa-sliders text-[9.5px]"></i>
+                                class="px-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 text-xs font-semibold transition inline-flex items-center justify-center gap-1">
+                                <i class="fa-solid fa-sliders text-[10px]"></i>
                                 <span>Custom</span>
                             </button>
                         </div>
@@ -461,8 +461,8 @@
 
                     <!-- Weekday Header Row -->
                     <div
-                        class="week-header-row grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] bg-zinc-50/70 border-b border-zinc-200/70 py-2.5 lg:py-1.5 text-center text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 select-none flex-shrink-0">
-                        <div class="px-1">Wk</div>
+                        class="week-header-row grid grid-cols-[26px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] bg-zinc-50/70 border-b border-zinc-200/70 py-2.5 lg:py-1.5 text-center text-[11px] font-semibold uppercase tracking-wider text-zinc-500 sm:text-zinc-400 select-none flex-shrink-0">
+                        <div class="px-0.5">Wk</div>
                         <div>Mon</div>
                         <div>Tue</div>
                         <div>Wed</div>
@@ -474,7 +474,7 @@
 
                     <!-- Shifts Calendar Days Grid -->
                     <div id="shifts-days-grid"
-                        class="calendar-grid touch-pan-y select-none grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] flex-1 min-h-0 auto-rows-[minmax(0,1fr)]">
+                        class="calendar-grid touch-pan-y select-none grid grid-cols-[26px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] flex-1 min-h-0 auto-rows-[minmax(0,1fr)]">
                     </div>
                 </section>
             </div>
@@ -487,18 +487,18 @@
                     <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-zinc-100">
                         <div class="min-w-0">
                             <span
-                                class="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Rota
+                                class="block text-[11px] sm:text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Rota
                                 Overview</span>
-                            <h2 id="shifts-summary-month-title" class="text-sm font-bold text-zinc-950 truncate mt-0.5">
+                            <h2 id="shifts-summary-month-title" class="text-[15px] sm:text-sm font-bold text-zinc-950 truncate mt-0.5">
                                 Today &amp; Next Shift</h2>
                         </div>
                         <button type="button" id="selected-shifts-add-btn"
-                            class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
+                            class="w-9 h-9 sm:w-8 sm:h-8 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
                             title="Add shift">
                             <i class="fa-solid fa-plus text-xs"></i>
                         </button>
                     </div>
-                    <div id="shifts-summary-week-list" class="mt-3.5 space-y-2"></div>
+                    <div id="shifts-summary-week-list" class="mt-3.5 space-y-2.5 sm:space-y-2"></div>
                 </section>
 
                 <!-- AI Shifts Assistant Card -->
@@ -506,21 +506,21 @@
                     <div class="flex items-center justify-between gap-2 mb-3.5">
                         <div class="flex items-center gap-2">
                             <div
-                                class="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center shadow-2xs">
+                                class="w-8 h-8 sm:w-7 sm:h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center shadow-2xs">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M11 2L13.1 7.9L19 10L13.1 12.1L11 18L8.9 12.1L3 10L8.9 7.9L11 2Z" />
                                     <path class="animate-pulse" d="M18.5 14L19.4 16.6L22 17.5L19.4 18.4L18.5 21L17.6 18.4L15 17.5L17.6 16.6L18.5 14Z" />
                                     <circle cx="19" cy="5" r="1.15" class="opacity-85" />
                                 </svg>
                             </div>
-                            <h2 class="text-sm font-bold text-zinc-950 tracking-tight">AI Assistant</h2>
+                            <h2 class="text-[15px] sm:text-sm font-bold text-zinc-950 tracking-tight">AI Assistant</h2>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <button type="button" id="ai-live-call-btn"
                                 class="group relative inline-flex items-center gap-2 p-[1px] rounded-full bg-gradient-to-r from-indigo-500/70 via-sky-400/70 to-violet-500/70 hover:from-indigo-400 hover:via-sky-300 hover:to-violet-400 active:scale-[0.98] shadow-[0_4px_16px_-4px_rgba(99,102,241,0.45)] transition-all duration-200"
                                 title="Start Live AI Voice Session">
                                 <span
-                                    class="relative inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-950/95 group-hover:bg-zinc-900/90 backdrop-blur-md text-white text-xs font-semibold tracking-tight transition-colors">
+                                    class="relative inline-flex items-center gap-2 px-3.5 py-2 sm:py-1.5 rounded-full bg-zinc-950/95 group-hover:bg-zinc-900/90 backdrop-blur-md text-white text-[13px] sm:text-xs font-semibold tracking-tight transition-colors">
                                     <span class="relative flex items-center justify-center w-3.5 h-3.5">
                                         <span
                                             class="absolute inset-0 rounded-full bg-indigo-400/40 blur-[4px] group-hover:bg-sky-300/60 transition"></span>
@@ -547,17 +547,17 @@
                     <form id="ai-command-form" class="relative flex items-center gap-1.5">
                         <div class="relative flex-1 min-w-0">
                             <input type="text" id="ai-command-input" placeholder="Ask or manage shifts..."
-                                class="w-full pl-3.5 pr-9 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl text-xs text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition">
+                                class="w-full pl-3.5 pr-10 py-3 sm:py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl text-sm sm:text-xs text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition">
                             <button type="button" id="ai-voice-btn"
-                                class="absolute inset-y-0 right-0 px-2.5 text-zinc-400 hover:text-zinc-800 flex items-center justify-center transition"
+                                class="absolute inset-y-0 right-0 px-3 sm:px-2.5 text-zinc-400 hover:text-zinc-800 flex items-center justify-center transition"
                                 title="Dictate command">
-                                <i id="ai-voice-icon" class="fi fi-rr-microphone text-sm leading-none"></i>
+                                <i id="ai-voice-icon" class="fi fi-rr-microphone text-base sm:text-sm leading-none"></i>
                             </button>
                         </div>
                         <button type="submit" id="ai-submit-btn"
-                            class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
+                            class="w-10 h-10 sm:w-9 sm:h-9 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
                             title="Send">
-                            <i class="fa-solid fa-arrow-up text-xs"></i>
+                            <i class="fa-solid fa-arrow-up text-sm sm:text-xs"></i>
                         </button>
                     </form>
 
@@ -1359,7 +1359,7 @@
                 const weekNum = getFiscalWeekNumber(weekMonday);
 
                 const wkCell = document.createElement("div");
-                wkCell.className = "week-num-cell border-r border-b border-zinc-200/70 bg-zinc-50/40 px-1 sm:px-0 text-[9.5px] sm:text-[11px] font-semibold text-zinc-400 flex items-start justify-center pt-2 select-none";
+                wkCell.className = "week-num-cell border-r border-b border-zinc-200/70 bg-zinc-50/40 px-0.5 sm:px-0 text-[10.5px] sm:text-[11px] font-semibold text-zinc-400 flex items-start justify-center pt-2 select-none";
                 wkCell.textContent = `W${weekNum}`;
                 grid.appendChild(wkCell);
 
@@ -1392,9 +1392,9 @@
                     const dayBadge = document.createElement("span");
                     dayBadge.textContent = cellDate.getDate();
                     if (isToday) {
-                        dayBadge.className = "is-today-badge w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center shadow-2xs";
+                        dayBadge.className = "is-today-badge w-6 h-6 rounded-full bg-indigo-600 text-white text-xs font-bold flex items-center justify-center shadow-2xs";
                     } else {
-                        dayBadge.className = `w-6 h-6 rounded-full text-[11px] sm:text-xs font-semibold flex items-center justify-center ${
+                        dayBadge.className = `w-6 h-6 rounded-full text-xs font-semibold flex items-center justify-center ${
                             isCurrentMonth ? "text-zinc-800" : "text-zinc-400"
                         }`;
                     }
@@ -1410,10 +1410,10 @@
                         const theme = getShiftTheme(primaryShift);
                         const pill = document.createElement("button");
                         pill.type = "button";
-                        pill.className = `event-pill mobile-shift-pill w-full text-left px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border text-[9px] sm:text-xs font-semibold leading-tight sm:truncate shadow-2xs transition cursor-pointer ${theme.pill}`;
+                        pill.className = `event-pill mobile-shift-pill w-full text-left px-1.5 sm:px-2.5 py-1 sm:py-1.5 rounded-lg border text-[10.5px] sm:text-xs font-semibold leading-tight sm:truncate shadow-2xs transition cursor-pointer ${theme.pill}`;
                         const timeRangeText = formatShiftDisplayRange(primaryShift);
                         if (primaryShift.label) {
-                            pill.innerHTML = `<span class="block truncate">${escapeHtml(timeRangeText)}</span><span class="block text-[8px] sm:text-[10.5px] font-medium opacity-90 truncate mt-0.5">${escapeHtml(primaryShift.label)}</span>`;
+                            pill.innerHTML = `<span class="block truncate">${escapeHtml(timeRangeText)}</span><span class="block text-[9.5px] sm:text-[10.5px] font-medium opacity-90 truncate mt-0.5">${escapeHtml(primaryShift.label)}</span>`;
                         } else {
                             pill.textContent = timeRangeText;
                         }
@@ -1665,8 +1665,8 @@
                 const isSwapped = sh.color === "amber";
                 const row = document.createElement("div");
                 row.className = isTodayItem || isSwapped
-                    ? `flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border transition cursor-pointer ${theme.card}`
-                    : "flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-zinc-50/90 hover:bg-indigo-50/60 border border-zinc-200/70 transition cursor-pointer";
+                    ? `flex items-center justify-between gap-2 px-3.5 py-3 sm:px-3 sm:py-2.5 rounded-2xl border transition cursor-pointer ${theme.card}`
+                    : "flex items-center justify-between gap-2 px-3.5 py-3 sm:px-3 sm:py-2.5 rounded-2xl bg-zinc-50/90 hover:bg-indigo-50/60 border border-zinc-200/70 transition cursor-pointer";
                 row.addEventListener("click", () => openEditShiftModal(sh.id));
 
                 const shiftPrimaryText = sh.label
@@ -1676,14 +1676,14 @@
 
                 row.innerHTML = `
                     <div class="min-w-0">
-                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400"}">${escapeHtml(badgeLabel)}</span>
+                        <span class="block text-[10.5px] sm:text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400"}">${escapeHtml(badgeLabel)}</span>
                         <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
                             <span class="w-2 h-2 rounded-full ${theme.dot} flex-shrink-0"></span>
-                            <span class="text-xs font-bold text-zinc-950 truncate">${escapeHtml(shiftPrimaryText)}</span>
-                            <span class="text-[11px] text-zinc-500 flex-shrink-0">${escapeHtml(subDateText)}</span>
+                            <span class="text-[13.5px] sm:text-xs font-bold text-zinc-950 truncate">${escapeHtml(shiftPrimaryText)}</span>
+                            <span class="text-xs sm:text-[11px] text-zinc-500 flex-shrink-0">${escapeHtml(subDateText)}</span>
                         </div>
                     </div>
-                    <i class="fa-solid fa-pen text-[10px] text-zinc-300 flex-shrink-0"></i>
+                    <i class="fa-solid fa-pen text-[11px] sm:text-[10px] text-zinc-300 flex-shrink-0"></i>
                 `;
                 return row;
             };
@@ -1694,11 +1694,11 @@
                 });
             } else {
                 const emptyToday = document.createElement("div");
-                emptyToday.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80 flex items-center justify-between";
+                emptyToday.className = "px-3.5 py-3 sm:px-3 sm:py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80 flex items-center justify-between";
                 emptyToday.innerHTML = `
                     <div>
-                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Today's Shift</span>
-                        <span class="block text-xs font-medium text-zinc-500 mt-0.5">Day off</span>
+                        <span class="block text-[10.5px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Today's Shift</span>
+                        <span class="block text-[13.5px] sm:text-xs font-medium text-zinc-500 mt-0.5">Day off</span>
                     </div>
                 `;
                 listEl.appendChild(emptyToday);
@@ -1708,10 +1708,10 @@
                 listEl.appendChild(createShiftRow("Next Shift", nextShift, false));
             } else {
                 const emptyNext = document.createElement("div");
-                emptyNext.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80";
+                emptyNext.className = "px-3.5 py-3 sm:px-3 sm:py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80";
                 emptyNext.innerHTML = `
-                    <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Next Shift</span>
-                    <span class="block text-xs font-medium text-zinc-500 mt-0.5">No upcoming shift scheduled</span>
+                    <span class="block text-[10.5px] sm:text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Next Shift</span>
+                    <span class="block text-[13.5px] sm:text-xs font-medium text-zinc-500 mt-0.5">No upcoming shift scheduled</span>
                 `;
                 listEl.appendChild(emptyNext);
             }
@@ -1878,8 +1878,8 @@
                     const item = document.createElement("div");
                     item.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
                     item.innerHTML = `
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
-                        <div class="max-w-[92%] px-3 py-2 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
+                        <span class="text-[11px] sm:text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
+                        <div class="max-w-[92%] px-3.5 py-2.5 sm:px-3 sm:py-2 rounded-2xl text-[13.5px] sm:text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
                             isUser ? "bg-zinc-950 text-white rounded-br-sm" : "bg-zinc-100 text-zinc-900 rounded-bl-sm"
                         }"></div>
                     `;
@@ -1899,8 +1899,8 @@
             const item = document.createElement("div");
             item.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
             item.innerHTML = `
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
-                <div class="max-w-[92%] px-3 py-2 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
+                <span class="text-[11px] sm:text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
+                <div class="max-w-[92%] px-3.5 py-2.5 sm:px-3 sm:py-2 rounded-2xl text-[13.5px] sm:text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
                     isUser ? "bg-zinc-950 text-white rounded-br-sm" : "bg-zinc-100 text-zinc-900 rounded-bl-sm"
                 }">${escapeHtml(text)}</div>
             `;
