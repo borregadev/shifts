@@ -4,10 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4f46e5">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="UGG Shifts">
     <title>UGG Knightsbridge Shifts</title>
     <!-- Favicon & Flaticon UIcons -->
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' d='M32 22v10l7 5'/%3E%3C/svg%3E">
+    <link id="pwa-apple-touch-icon" rel="apple-touch-icon">
+    <link id="pwa-manifest-link" rel="manifest">
     <link rel="stylesheet"
         href="https://cdn-uicons.flaticon.com/2.6.0/uicons-regular-rounded/css/uicons-regular-rounded.css">
     <link rel="stylesheet"
@@ -277,7 +284,13 @@
 
             <!-- Right Actions -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
-                <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80">
+                <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80 gap-0.5">
+                    <button type="button" id="install-app-btn"
+                        class="hidden px-2.5 h-7 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition inline-flex items-center justify-center gap-1.5"
+                        title="Install as App">
+                        <i class="fa-solid fa-download text-[11px]"></i>
+                        <span>Install App</span>
+                    </button>
                     <button type="button" id="settings-btn"
                         class="w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
                         title="Settings & Backup">
@@ -2528,6 +2541,128 @@ Stay connected and keep listening between turns until the user explicitly asks t
             renderShiftsCalendar();
         }
 
+        // =========================================================================
+        // PROGRESSIVE WEB APP (PWA) MANIFEST, ICONS & INSTALL PROMPT
+        // =========================================================================
+        let deferredInstallPrompt = null;
+
+        function setupPwaSupport() {
+            try {
+                const createClockPngDataUrl = (size) => {
+                    const canvas = document.createElement("canvas");
+                    canvas.width = size;
+                    canvas.height = size;
+                    const ctx = canvas.getContext("2d");
+                    if (!ctx) return "";
+
+                    const r = size * 0.22;
+                    ctx.fillStyle = "#4f46e5";
+                    ctx.beginPath();
+                    ctx.roundRect(0, 0, size, size, r);
+                    ctx.fill();
+
+                    ctx.strokeStyle = "#ffffff";
+                    ctx.lineWidth = size * 0.065;
+                    ctx.lineCap = "round";
+                    ctx.lineJoin = "round";
+
+                    const cx = size / 2;
+                    const cy = size / 2;
+                    ctx.beginPath();
+                    ctx.arc(cx, cy, size * 0.27, 0, Math.PI * 2);
+                    ctx.stroke();
+
+                    ctx.beginPath();
+                    ctx.moveTo(cx, cy - size * 0.16);
+                    ctx.lineTo(cx, cy);
+                    ctx.lineTo(cx + size * 0.11, cy + size * 0.08);
+                    ctx.stroke();
+
+                    return canvas.toDataURL("image/png");
+                };
+
+                const icon192 = createClockPngDataUrl(192);
+                const icon512 = createClockPngDataUrl(512);
+
+                const appleIconLink = $("pwa-apple-touch-icon");
+                if (appleIconLink && icon192) {
+                    appleIconLink.href = icon192;
+                }
+
+                const startUrl = window.location.protocol.startsWith("http")
+                    ? window.location.href
+                    : "./";
+
+                const manifestObj = {
+                    name: "UGG Knightsbridge Shifts",
+                    short_name: "UGG Shifts",
+                    description: "Store shift rota and AI voice assistant for UGG Knightsbridge.",
+                    start_url: startUrl,
+                    display: "standalone",
+                    background_color: "#F4F5F7",
+                    theme_color: "#4f46e5",
+                    orientation: "any",
+                    icons: [
+                        ...(icon192 ? [{ src: icon192, sizes: "192x192", type: "image/png", purpose: "any maskable" }] : []),
+                        ...(icon512 ? [{ src: icon512, sizes: "512x512", type: "image/png", purpose: "any maskable" }] : [])
+                    ]
+                };
+
+                const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+                const manifestLink = $("pwa-manifest-link");
+                if (manifestLink) {
+                    manifestLink.href = URL.createObjectURL(manifestBlob);
+                }
+
+                if ("serviceWorker" in navigator && window.location.protocol === "https:") {
+                    const swCode = `
+                        const CACHE_NAME = "ugg-shifts-pwa-v1";
+                        self.addEventListener("install", (e) => self.skipWaiting());
+                        self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+                        self.addEventListener("fetch", (e) => {
+                            if (e.request.method !== "GET") return;
+                            e.respondWith(
+                                fetch(e.request)
+                                    .then((res) => {
+                                        const copy = res.clone();
+                                        caches.open(CACHE_NAME).then((c) => c.put(e.request, copy)).catch(() => {});
+                                        return res;
+                                    })
+                                    .catch(() => caches.match(e.request))
+                            );
+                        });
+                    `;
+                    const swBlob = new Blob([swCode], { type: "application/javascript" });
+                    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => { });
+                }
+            } catch (err) {
+                console.warn("PWA setup skipped:", err);
+            }
+        }
+
+        window.addEventListener("beforeinstallprompt", (e) => {
+            e.preventDefault();
+            deferredInstallPrompt = e;
+            $("install-app-btn")?.classList.remove("hidden");
+        });
+
+        window.addEventListener("appinstalled", () => {
+            deferredInstallPrompt = null;
+            $("install-app-btn")?.classList.add("hidden");
+            showToast("UGG Shifts installed!");
+        });
+
+        $("install-app-btn")?.addEventListener("click", async () => {
+            if (!deferredInstallPrompt) return;
+            deferredInstallPrompt.prompt();
+            const choice = await deferredInstallPrompt.userChoice;
+            if (choice?.outcome === "accepted") {
+                deferredInstallPrompt = null;
+                $("install-app-btn")?.classList.add("hidden");
+            }
+        });
+
+        setupPwaSupport();
         window.addEventListener("DOMContentLoaded", initApp);
     </script>
 </body>
