@@ -406,7 +406,7 @@
 
                     <!-- Shifts Calendar Days Grid -->
                     <div id="shifts-days-grid"
-                        class="calendar-grid grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))]">
+                        class="calendar-grid touch-pan-y select-none grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))]">
                     </div>
                 </section>
             </div>
@@ -2345,6 +2345,43 @@ Stay connected and keep listening between turns until the user explicitly asks t
                 closeShiftsDayPopover();
                 renderShiftsCalendar();
             });
+
+            // Mobile Touch Swipe Left / Right to Change Months
+            const shiftsWorkspaceEl = $("shifts-workspace-view");
+            if (shiftsWorkspaceEl) {
+                let swipeStartX = 0;
+                let swipeStartY = 0;
+                let swipeStartTime = 0;
+
+                shiftsWorkspaceEl.addEventListener("touchstart", (e) => {
+                    if (e.touches.length !== 1) return;
+                    swipeStartX = e.touches[0].clientX;
+                    swipeStartY = e.touches[0].clientY;
+                    swipeStartTime = Date.now();
+                }, { passive: true });
+
+                shiftsWorkspaceEl.addEventListener("touchend", (e) => {
+                    if (!swipeStartTime || e.changedTouches.length !== 1) return;
+                    const deltaX = e.changedTouches[0].clientX - swipeStartX;
+                    const deltaY = e.changedTouches[0].clientY - swipeStartY;
+                    const elapsed = Date.now() - swipeStartTime;
+                    swipeStartTime = 0;
+
+                    if (elapsed < 650 && Math.abs(deltaX) > 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.4) {
+                        if (deltaX < 0) {
+                            shiftsActiveMonthIndex++;
+                            if (shiftsActiveMonthIndex > 11) { shiftsActiveMonthIndex = 0; shiftsActiveYear++; }
+                        } else {
+                            shiftsActiveMonthIndex--;
+                            if (shiftsActiveMonthIndex < 0) { shiftsActiveMonthIndex = 11; shiftsActiveYear--; }
+                        }
+                        closeShiftsDayPopover();
+                        toggleShiftsMonthYearPopover(false);
+                        renderShiftsCalendar();
+                    }
+                }, { passive: true });
+            }
+
             $("shifts-today-btn")?.addEventListener("click", () => {
                 const now = new Date();
                 shiftsActiveYear = now.getFullYear();
