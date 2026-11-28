@@ -261,9 +261,67 @@
         <span id="status-toast-msg">Saved</span>
     </div>
 
+    <!-- Dedicated Google Sign-In Screen -->
+    <div id="auth-login-screen"
+        class="no-print fixed inset-0 z-[70] bg-[#F4F5F7] flex items-center justify-center p-4 sm:p-6">
+        <div
+            class="w-full max-w-sm bg-white rounded-3xl border border-zinc-200/90 shadow-float p-7 sm:p-8 text-center space-y-6">
+            <div class="mx-auto w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-soft">
+                <i class="fa-regular fa-clock text-2xl"></i>
+            </div>
+
+            <div class="space-y-1.5">
+                <h1 class="text-xl font-bold text-zinc-950 tracking-tight">UGG Knightsbridge</h1>
+                <p class="text-xs text-zinc-500 leading-relaxed">
+                    Sign in with your Google account to access your store shift rota and cloud sync.
+                </p>
+            </div>
+
+            <div id="login-screen-checking" class="py-2 flex items-center justify-center gap-2 text-xs font-medium text-zinc-500">
+                <i class="fa-solid fa-circle-notch fa-spin text-indigo-600"></i>
+                <span>Checking session...</span>
+            </div>
+
+            <div id="login-screen-actions" class="hidden space-y-3">
+                <button type="button" id="login-screen-google-btn"
+                    class="w-full py-3 px-4 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.99] text-white text-xs font-semibold shadow-soft transition flex items-center justify-center gap-2.5">
+                    <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                    </svg>
+                    <span>Continue with Google</span>
+                </button>
+                <p id="login-screen-error" class="hidden text-[11px] font-medium text-rose-600 leading-snug"></p>
+                <div id="login-domain-helper"
+                    class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-left space-y-2">
+                    <p class="text-[11px] font-semibold text-amber-950">Add this domain in Firebase Console:</p>
+                    <p class="text-[10.5px] text-amber-900 leading-relaxed">
+                        Authentication → Settings → Authorized domains → Add domain:
+                    </p>
+                    <div class="flex items-center gap-1.5">
+                        <code id="login-current-domain"
+                            class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 text-[11px] font-mono text-zinc-900 truncate select-all"></code>
+                        <button type="button" id="copy-login-domain-btn"
+                            class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold transition flex-shrink-0">
+                            Copy
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-2 border-t border-zinc-100">
+                <p class="text-[11px] text-zinc-400">
+                    You will remain signed in until you manually sign out.
+                </p>
+            </div>
+        </div>
+    </div>
+
     <!-- Top Application Header -->
     <header id="app-header"
-        class="no-print sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
+        class="hidden no-print sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
         <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
             <!-- Brand & Storage Status -->
             <div class="flex items-center gap-2 sm:gap-3 min-w-0">
@@ -284,9 +342,20 @@
 
             <!-- Right Actions -->
             <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <button type="button" id="google-auth-btn"
+                    class="inline-flex items-center gap-2 px-3 h-9 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200/90 text-xs font-semibold text-zinc-800 shadow-2xs transition"
+                    title="Sign in with Google to sync your shifts">
+                    <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                        <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
+                        <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
+                        <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
+                        <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
+                    </svg>
+                    <span id="google-auth-label" class="truncate max-w-[110px] sm:max-w-[160px]">Sign in</span>
+                </button>
                 <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80 gap-0.5">
                     <button type="button" id="install-app-btn"
-                        class="hidden px-2.5 h-7 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition inline-flex items-center justify-center gap-1.5"
+                        class="hidden px-2.5 h-7 rounded-lg text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 transition items-center justify-center gap-1.5"
                         title="Install as App">
                         <i class="fa-solid fa-download text-[11px]"></i>
                         <span>Install App</span>
@@ -303,7 +372,7 @@
     </header>
 
     <!-- Main Shifts Workspace -->
-    <main id="app-main" class="page-container flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 lg:py-3.5 lg:flex lg:flex-col">
+    <main id="app-main" class="hidden page-container flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 lg:py-3.5 lg:flex lg:flex-col">
         <div class="workspace-grid grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-5 items-start lg:items-stretch lg:flex-1">
 
             <!-- Primary Left Column: Shifts Rota Calendar -->
@@ -808,21 +877,25 @@
     <script type="module">
         import { GoogleGenAI, Modality, Type } from "https://esm.sh/@google/genai@1.44.0";
         import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
-        import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+        import { getAuth, GoogleAuthProvider, signInWithPopup, setPersistence, browserLocalPersistence, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
         import { getFirestore, doc, setDoc, getDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
 
         // =========================================================================
-        // FIREBASE CONFIG (Silent Auth + Cloud Sync — Lock Screen Disabled)
+        // FIREBASE CONFIG (Google Sign-In + Cloud Sync)
         // =========================================================================
         const firebaseConfig = {
-            apiKey: "AIzaSyCFP4UKwD8Agb0PeGjMbM_Bb0Pfu1dxiPA",
-            authDomain: "shifts-7ca7a.firebaseapp.com",
-            projectId: "shifts-7ca7a",
-            storageBucket: "shifts-7ca7a.firebasestorage.app",
-            messagingSenderId: "780267303812",
-            appId: "1:780267303812:web:c956948dd6a389882de3d1"
+            apiKey: "AIzaSyATrASttp3YBm-CalBJDeb5uEGGAqLKauI",
+            authDomain: "calendar-18ceb.firebaseapp.com",
+            projectId: "calendar-18ceb",
+            storageBucket: "calendar-18ceb.firebasestorage.app",
+            messagingSenderId: "588044247244",
+            appId: "1:588044247244:web:8a21a8c91110a350e4e269"
         };
 
+        // =========================================================================
+        // STORAGE KEYS, CONSTANTS & STATE
+        // =========================================================================
+        const ALLOWED_USER_EMAIL = "crborrega@gmail.com";
         const SHIFTS_STORAGE_KEY = "ugg_knightsbridge_shifts_v1";
         const AI_KEY_STORAGE_KEY = "ugg_knightsbridge_gemini_key_v1";
         const AI_VOICE_STORAGE_KEY = "ugg_knightsbridge_gemini_voice_v1";
@@ -831,9 +904,10 @@
         const safeStorage = {
             getItem(key) {
                 try {
-                    return window.localStorage.getItem(key);
+                    const val = window.localStorage.getItem(key);
+                    return val !== null ? val : (memoryFallbackStorage.get(key) ?? null);
                 } catch (_) {
-                    return memoryFallbackStorage.has(key) ? memoryFallbackStorage.get(key) : null;
+                    return memoryFallbackStorage.get(key) ?? null;
                 }
             },
             setItem(key, val) {
@@ -849,6 +923,123 @@
                 } catch (_) { }
             }
         };
+
+        function initFirebaseServices() {
+            try {
+                if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("YOUR_")) {
+                    return false;
+                }
+                const app = initializeApp(firebaseConfig);
+                firebaseAuth = getAuth(app);
+                setPersistence(firebaseAuth, browserLocalPersistence).catch(() => { });
+                firestoreDb = getFirestore(app);
+                return true;
+            } catch (err) {
+                console.warn("Firebase init skipped:", err);
+                return false;
+            }
+        }
+
+        function showLoginScreen(isChecking = false, errorMsg = "") {
+            $("auth-login-screen")?.classList.remove("hidden");
+            $("app-header")?.classList.add("hidden");
+            $("app-main")?.classList.add("hidden");
+            $("login-screen-checking")?.classList.toggle("hidden", !isChecking);
+            $("login-screen-actions")?.classList.toggle("hidden", isChecking);
+
+            const errEl = $("login-screen-error");
+            const domainHelper = $("login-domain-helper");
+            const domainCode = $("login-current-domain");
+            if (errEl) {
+                if (errorMsg) {
+                    errEl.textContent = errorMsg;
+                    errEl.classList.remove("hidden");
+                } else {
+                    errEl.textContent = "";
+                    errEl.classList.add("hidden");
+                }
+            }
+            if (domainHelper) {
+                const isUnauthorizedDomain = String(errorMsg || "").includes("auth/unauthorized-domain");
+                domainHelper.classList.toggle("hidden", !isUnauthorizedDomain);
+                if (isUnauthorizedDomain && domainCode) {
+                    domainCode.textContent = window.location.hostname || window.location.origin;
+                }
+            }
+        }
+
+        function showPlannerWorkspace() {
+            $("auth-login-screen")?.classList.add("hidden");
+            $("app-header")?.classList.remove("hidden");
+            $("app-main")?.classList.remove("hidden");
+        }
+
+        function updateGoogleAuthButton(user) {
+            const label = $("google-auth-label");
+            const btn = $("google-auth-btn");
+            if (!label || !btn) return;
+            if (user) {
+                const firstName = (user.displayName || user.email || "Account").split(" ")[0];
+                label.textContent = `${firstName} · Sign out`;
+                btn.title = `Signed in as ${user.email || user.displayName} (Click to sign out)`;
+            } else {
+                label.textContent = "Sign in";
+                btn.title = "Sign in with Google to sync your shifts";
+            }
+        }
+
+        async function signInWithGoogleAccount() {
+            if (!firebaseAuth) {
+                showLoginScreen(false, "Firebase Auth is not configured.");
+                return;
+            }
+            const loginBtn = $("login-screen-google-btn");
+            if (loginBtn) loginBtn.disabled = true;
+            showLoginScreen(false, "");
+
+            try {
+                await setPersistence(firebaseAuth, browserLocalPersistence);
+                const provider = new GoogleAuthProvider();
+                provider.setCustomParameters({ prompt: "select_account", login_hint: ALLOWED_USER_EMAIL });
+                const result = await signInWithPopup(firebaseAuth, provider);
+                const signedInEmail = String(result?.user?.email || "").trim().toLowerCase();
+                if (signedInEmail !== ALLOWED_USER_EMAIL) {
+                    await signOut(firebaseAuth);
+                    showLoginScreen(false, `Access restricted: only ${ALLOWED_USER_EMAIL} is authorized.`);
+                    return;
+                }
+                showToast("Signed in with Google");
+            } catch (err) {
+                const code = err?.code || err?.message || "Sign-in failed";
+                if (code !== "auth/popup-closed-by-user") {
+                    showLoginScreen(false, `Google Sign-In error: ${code}`);
+                }
+            } finally {
+                if (loginBtn) loginBtn.disabled = false;
+            }
+        }
+
+        async function handleGoogleAuthClick() {
+            if (!firebaseAuth) {
+                showToast("Firebase Auth is not configured", true);
+                return;
+            }
+            if (currentUser) {
+                try {
+                    if (unsubscribeCloud) {
+                        unsubscribeCloud();
+                        unsubscribeCloud = null;
+                    }
+                    stopGeminiLiveCall();
+                    await signOut(firebaseAuth);
+                    showToast("Signed out");
+                } catch (err) {
+                    showToast(`Sign-out failed: ${err?.message || "Error"}`, true);
+                }
+                return;
+            }
+            await signInWithGoogleAccount();
+        }
 
         const VALID_VOICES = ["Aoede", "Kore", "Leda", "Zephyr", "Puck", "Charon", "Fenrir", "Orus"];
         const MONTHS = [
@@ -902,6 +1093,7 @@
 
         let firebaseAuth = null;
         let firestoreDb = null;
+        let currentUser = null;
         let cloudReady = false;
         let hasInitialCloudHydration = false;
         let lastCloudError = "";
@@ -1557,21 +1749,6 @@
             }
         }
 
-        function initFirebaseServices() {
-            try {
-                if (!firebaseConfig || !firebaseConfig.apiKey || firebaseConfig.apiKey.includes("YOUR_")) {
-                    return false;
-                }
-                const app = initializeApp(firebaseConfig);
-                firebaseAuth = getAuth(app);
-                firestoreDb = getFirestore(app);
-                return true;
-            } catch (err) {
-                console.warn("Firebase init skipped:", err);
-                return false;
-            }
-        }
-
         function applyCloudPayload(data) {
             if (!data || typeof data !== "object") return;
             if (Array.isArray(data.shifts)) {
@@ -1605,9 +1782,9 @@
             return clean;
         }
 
-        async function startCloudListener() {
-            if (!firestoreDb) return;
-            const docRef = doc(firestoreDb, "planner_data", "ugg_knightsbridge_shared");
+        async function startCloudListener(user) {
+            if (!firestoreDb || !user) return;
+            const docRef = doc(firestoreDb, "planner_data", user.uid);
             lastCloudError = "";
             updateSyncBadge("syncing", "Syncing...");
             if (unsubscribeCloud) {
@@ -1616,18 +1793,16 @@
             }
 
             try {
-                if (firebaseAuth && !firebaseAuth.currentUser) {
-                    await signInAnonymously(firebaseAuth);
-                }
-
                 const timeoutPromise = new Promise((_, reject) =>
-                    setTimeout(() => reject(new Error("firestore/unavailable-or-not-created")), 6000)
+                    setTimeout(() => reject(new Error("firestore/timeout")), 6000)
                 );
 
                 const initialSnap = await Promise.race([getDoc(docRef), timeoutPromise]);
                 hasInitialCloudHydration = true;
                 if (initialSnap.exists()) {
                     applyCloudPayload(initialSnap.data());
+                } else if (shifts.length > 0 || geminiApiKey) {
+                    await pushDataToCloud();
                 }
                 cloudReady = true;
                 updateSyncBadge("cloud", "Cloud");
@@ -1654,10 +1829,10 @@
         }
 
         async function pushDataToCloud() {
-            if (!firestoreDb || !hasInitialCloudHydration) return;
+            if (!firestoreDb || !currentUser || !hasInitialCloudHydration) return;
             try {
                 updateSyncBadge("syncing", "Saving...");
-                const docRef = doc(firestoreDb, "planner_data", "ugg_knightsbridge_shared");
+                const docRef = doc(firestoreDb, "planner_data", currentUser.uid);
                 const payload = sanitizeForFirestore({
                     shifts,
                     geminiApiKey,
@@ -2330,16 +2505,57 @@ Stay connected and keep listening between turns until the user explicitly asks t
             loadLocalData();
             selectedShiftDateKey = formatDateKey(new Date());
 
-            if (initFirebaseServices()) {
-                startCloudListener();
+            $("login-screen-google-btn")?.addEventListener("click", signInWithGoogleAccount);
+            $("copy-login-domain-btn")?.addEventListener("click", () => {
+                const domainText = window.location.hostname || window.location.origin;
+                const tempInput = document.createElement("input");
+                tempInput.value = domainText;
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                document.execCommand("copy");
+                document.body.removeChild(tempInput);
+                showToast(`Copied: ${domainText}`);
+            });
+            $("google-auth-btn")?.addEventListener("click", handleGoogleAuthClick);
+
+            if (initFirebaseServices() && firebaseAuth) {
+                showLoginScreen(true);
+                onAuthStateChanged(firebaseAuth, async (user) => {
+                    const userEmail = String(user?.email || "").trim().toLowerCase();
+                    if (user && userEmail !== ALLOWED_USER_EMAIL) {
+                        currentUser = null;
+                        updateGoogleAuthButton(null);
+                        try { await signOut(firebaseAuth); } catch (_) { }
+                        showLoginScreen(false, `Access restricted: only ${ALLOWED_USER_EMAIL} is authorized.`);
+                        return;
+                    }
+                    currentUser = user || null;
+                    updateGoogleAuthButton(currentUser);
+                    if (currentUser) {
+                        showPlannerWorkspace();
+                        startCloudListener(currentUser);
+                    } else {
+                        if (unsubscribeCloud) {
+                            unsubscribeCloud();
+                            unsubscribeCloud = null;
+                        }
+                        cloudReady = false;
+                        hasInitialCloudHydration = false;
+                        updateSyncBadge("local", "Local");
+                        showLoginScreen(false);
+                    }
+                });
             } else {
+                showLoginScreen(false, "Firebase Authentication is unavailable.");
                 updateSyncBadge("local", "Local");
             }
 
             // Sync Status Pill
             $("cloud-sync-pill")?.addEventListener("click", () => {
-                if (firestoreDb) {
-                    startCloudListener();
+                if (firestoreDb && currentUser) {
+                    startCloudListener(currentUser);
+                } else if (firestoreDb) {
+                    handleGoogleAuthClick();
                 } else {
                     showToast("Using local storage");
                 }
@@ -2643,12 +2859,19 @@ Stay connected and keep listening between turns until the user explicitly asks t
         window.addEventListener("beforeinstallprompt", (e) => {
             e.preventDefault();
             deferredInstallPrompt = e;
-            $("install-app-btn")?.classList.remove("hidden");
+            const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent || "") || window.innerWidth < 768;
+            if (isMobileDevice) {
+                const installBtn = $("install-app-btn");
+                installBtn?.classList.remove("hidden");
+                installBtn?.classList.add("inline-flex", "md:hidden");
+            }
         });
 
         window.addEventListener("appinstalled", () => {
             deferredInstallPrompt = null;
-            $("install-app-btn")?.classList.add("hidden");
+            const installBtn = $("install-app-btn");
+            installBtn?.classList.add("hidden");
+            installBtn?.classList.remove("inline-flex");
             showToast("UGG Shifts installed!");
         });
 
@@ -2658,7 +2881,9 @@ Stay connected and keep listening between turns until the user explicitly asks t
             const choice = await deferredInstallPrompt.userChoice;
             if (choice?.outcome === "accepted") {
                 deferredInstallPrompt = null;
-                $("install-app-btn")?.classList.add("hidden");
+                const installBtn = $("install-app-btn");
+                installBtn?.classList.add("hidden");
+                installBtn?.classList.remove("inline-flex");
             }
         });
 
