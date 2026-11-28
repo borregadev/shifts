@@ -313,28 +313,28 @@
     <!-- Top Application Header -->
     <header id="app-header"
         class="hidden no-print sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
-        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+        <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3">
             <!-- Brand & Storage Status -->
-            <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+            <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
                 <div
                     class="w-8 h-8 sm:w-9 sm:h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 shadow-xs">
                     <i class="fa-regular fa-clock text-sm sm:text-base"></i>
                 </div>
-                <div class="min-w-0 flex items-center gap-2">
-                    <h1 class="text-[13px] sm:text-base font-bold text-zinc-950 tracking-tight truncate">UGG Knightsbridge</h1>
+                <div class="flex-shrink-0 flex items-center">
+                    <h1 class="text-[13px] sm:text-base font-bold text-zinc-950 tracking-tight whitespace-nowrap">UGG Knightsbridge</h1>
                 </div>
                 <button type="button" id="cloud-sync-pill"
-                    class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/80 text-[11px] font-medium text-zinc-600 transition flex-shrink-0 max-w-[170px] sm:max-w-none"
+                    class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/80 text-[11px] font-medium text-zinc-600 transition flex-shrink-0"
                     title="Storage sync status">
                     <span id="cloud-sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0"></span>
-                    <span id="cloud-sync-text" class="truncate">Local</span>
+                    <span id="cloud-sync-text" class="hidden sm:inline truncate">Local</span>
                 </button>
             </div>
 
             <!-- Right Actions -->
-            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+            <div class="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
                 <button type="button" id="google-auth-btn"
-                    class="inline-flex items-center gap-2 px-3 h-9 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200/90 text-xs font-semibold text-zinc-800 shadow-2xs transition"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 h-8 sm:h-9 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200/90 text-[11px] sm:text-xs font-semibold text-zinc-800 shadow-2xs transition flex-shrink-0"
                     title="Sign in with Google to sync your shifts">
                     <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
@@ -342,11 +342,12 @@
                         <path fill="#FBBC05" d="M5.28 14.24c-.24-.72-.38-1.49-.38-2.24s.14-1.52.38-2.24V6.62H1.29C.47 8.24 0 10.06 0 12s.47 3.76 1.29 5.38l3.99-3.14Z"/>
                         <path fill="#EA4335" d="M12 4.75c1.77 0 3.35.61 4.6 1.8l3.42-3.42C17.95 1.19 15.24 0 12 0 7.31 0 3.26 2.7 1.29 6.62l3.99 3.14c.95-2.85 3.6-4.96 6.72-4.96Z"/>
                     </svg>
-                    <span id="google-auth-label" class="truncate max-w-[110px] sm:max-w-[160px]">Sign in</span>
+                    <span id="google-auth-label" class="hidden sm:inline truncate max-w-[160px]">Sign in</span>
+                    <span class="sm:hidden">Sign out</span>
                 </button>
-                <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80 gap-0.5">
+                <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80 gap-0.5 flex-shrink-0">
                     <button type="button" id="settings-btn"
-                        class="w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
+                        class="w-7 sm:w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
                         title="Settings & Backup">
                         <i class="fa-solid fa-gear text-xs w-3.5 text-center"></i>
                         <span class="hidden lg:inline">Settings</span>
@@ -357,13 +358,13 @@
     </header>
 
     <!-- Main Shifts Workspace -->
-    <main id="app-main" class="hidden page-container flex-1 max-w-[1440px] w-full mx-auto px-4 sm:px-6 py-4 sm:py-5 lg:py-3.5 lg:flex lg:flex-col">
+    <main id="app-main" class="hidden page-container flex-1 max-w-[1440px] w-full mx-auto px-3 sm:px-6 py-3 sm:py-5 lg:py-3.5 lg:flex lg:flex-col">
         <div class="workspace-grid grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-5 items-start lg:items-stretch lg:flex-1">
 
             <!-- Primary Left Column: Shifts Rota Calendar -->
-            <div class="calendar-primary-col lg:col-span-8 xl:col-span-9 flex flex-col gap-5 lg:h-[calc(100vh-5.75rem)] lg:min-h-[540px]">
+            <div class="calendar-primary-col lg:col-span-8 xl:col-span-9 flex flex-col gap-5 h-[calc(100dvh-5.5rem)] sm:h-[calc(100dvh-6.5rem)] lg:h-[calc(100vh-5.75rem)] min-h-[480px] lg:min-h-[540px]">
                 <section id="shifts-workspace-view"
-                    class="calendar-shell bg-white rounded-3xl border border-zinc-200/85 shadow-soft overflow-hidden lg:flex-1 lg:flex lg:flex-col lg:min-h-0">
+                    class="calendar-shell bg-white rounded-3xl border border-zinc-200/85 shadow-soft overflow-hidden flex-1 flex flex-col min-h-0">
                     <!-- Shifts Month Navigation Bar -->
                     <div
                         class="calendar-top-bar px-4 sm:px-6 py-4 lg:py-2.5 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-3 relative flex-shrink-0">
@@ -473,7 +474,7 @@
 
                     <!-- Shifts Calendar Days Grid -->
                     <div id="shifts-days-grid"
-                        class="calendar-grid touch-pan-y select-none grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] lg:flex-1 lg:min-h-0 lg:auto-rows-[minmax(0,1fr)]">
+                        class="calendar-grid touch-pan-y select-none grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] flex-1 min-h-0 auto-rows-[minmax(0,1fr)]">
                     </div>
                 </section>
             </div>
@@ -1373,7 +1374,7 @@
                     const cell = document.createElement("div");
                     cell.setAttribute("data-shift-date", cellKey);
                     cell.className = [
-                        "day-cell border-r border-b border-zinc-200/70 p-0.5 sm:p-1.5 lg:p-1 min-h-[82px] sm:min-h-[112px] lg:min-h-0 flex flex-col gap-0.5 sm:gap-1 lg:gap-0.5 transition cursor-pointer relative overflow-hidden",
+                        "day-cell border-r border-b border-zinc-200/70 p-0.5 sm:p-1.5 lg:p-1 min-h-0 flex flex-col gap-0.5 sm:gap-1 lg:gap-0.5 transition cursor-pointer relative overflow-hidden",
                         isCurrentMonth ? "bg-white hover:bg-indigo-50/35" : "bg-zinc-50/50 text-zinc-400 hover:bg-zinc-100/50",
                         isSelected ? "ring-2 ring-inset ring-indigo-600/85 bg-indigo-50/25" : ""
                     ].join(" ");
