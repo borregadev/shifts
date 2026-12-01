@@ -10,6 +10,29 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="UGG Shifts">
     <title>UGG Knightsbridge Shifts</title>
+    <!-- Automatic System Dark Mode Bootstrap (Zero-Flash) -->
+    <script>
+        (function () {
+            const mediaQuery = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
+            const applySystemTheme = (isDark) => {
+                const root = document.documentElement;
+                root.classList.toggle("dark", Boolean(isDark));
+                root.style.colorScheme = isDark ? "dark" : "light";
+                const metaTheme = document.querySelector('meta[name="theme-color"]');
+                if (metaTheme) {
+                    metaTheme.setAttribute("content", isDark ? "#09090b" : "#4f46e5");
+                }
+            };
+            applySystemTheme(mediaQuery ? mediaQuery.matches : false);
+            if (mediaQuery) {
+                if (typeof mediaQuery.addEventListener === "function") {
+                    mediaQuery.addEventListener("change", (e) => applySystemTheme(e.matches));
+                } else if (typeof mediaQuery.addListener === "function") {
+                    mediaQuery.addListener((e) => applySystemTheme(e.matches));
+                }
+            }
+        })();
+    </script>
     <!-- Favicon & Flaticon UIcons -->
     <link rel="icon" type="image/svg+xml"
         href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%234f46e5'/%3E%3Ccircle cx='32' cy='32' r='16' fill='none' stroke='%23ffffff' stroke-width='4'/%3E%3Cpath fill='none' stroke='%23ffffff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round' d='M32 22v10l7 5'/%3E%3C/svg%3E">
@@ -29,6 +52,7 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <script>
         tailwind.config = {
+            darkMode: 'class',
             theme: {
                 extend: {
                     fontFamily: {
@@ -71,6 +95,7 @@
                 overflow: hidden !important;
                 background: #ffffff !important;
                 color: #09090b !important;
+                color-scheme: light !important;
                 font-size: 9pt;
             }
 
@@ -119,6 +144,7 @@
                 border-radius: 0 !important;
                 border: 1px solid #94a3b8 !important;
                 box-shadow: none !important;
+                background: #ffffff !important;
             }
 
             .calendar-top-bar {
@@ -151,6 +177,7 @@
                 font-size: 7.5pt !important;
                 padding-top: 4px !important;
                 background-color: #f8fafc !important;
+                color: #64748b !important;
                 -webkit-print-color-adjust: exact !important;
                 print-color-adjust: exact !important;
             }
@@ -164,6 +191,7 @@
                 padding: 3px 4px !important;
                 overflow: hidden !important;
                 background: #ffffff !important;
+                color: #09090b !important;
                 box-shadow: none !important;
                 outline: none !important;
             }
@@ -210,6 +238,14 @@
             background: #a1a1aa;
         }
 
+        html.dark .clean-scroll::-webkit-scrollbar-thumb {
+            background: #3f3f46;
+        }
+
+        html.dark .clean-scroll::-webkit-scrollbar-thumb:hover {
+            background: #52525b;
+        }
+
         .clean-scroll {
             -webkit-overflow-scrolling: touch;
             scrollbar-width: thin;
@@ -252,36 +288,36 @@
 </head>
 
 <body
-    class="bg-[#F4F5F7] font-sans text-zinc-900 min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-indigo-100 selection:text-indigo-950">
+    class="bg-[#F4F5F7] dark:bg-zinc-950 font-sans text-zinc-900 dark:text-zinc-100 min-h-screen flex flex-col overflow-x-hidden antialiased selection:bg-indigo-100 selection:text-indigo-950 dark:selection:bg-indigo-950 dark:selection:text-indigo-200 transition-colors duration-200">
 
     <!-- Status Toast -->
     <div id="status-toast"
-        class="hidden no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-zinc-950 text-white px-4 py-2.5 rounded-full shadow-float border border-zinc-800 flex items-center gap-2 text-xs font-medium pointer-events-none">
+        class="hidden no-print fixed bottom-5 left-1/2 -translate-x-1/2 z-[90] bg-zinc-950 dark:bg-zinc-900 text-white px-4 py-2.5 rounded-full shadow-float border border-zinc-800 dark:border-zinc-700 flex items-center gap-2 text-xs font-medium pointer-events-none">
         <i id="status-toast-icon" class="fa-solid fa-circle-check text-emerald-400"></i>
         <span id="status-toast-msg">Saved</span>
     </div>
 
     <!-- Dedicated Google Sign-In Screen -->
     <div id="auth-login-screen"
-        class="no-print fixed inset-0 z-[70] bg-[#F4F5F7] flex items-center justify-center p-4 sm:p-6">
+        class="no-print fixed inset-0 z-[70] bg-[#F4F5F7] dark:bg-zinc-950 flex items-center justify-center p-4 sm:p-6">
         <div
-            class="w-full max-w-sm bg-white rounded-3xl border border-zinc-200/90 shadow-float p-7 sm:p-8 text-center space-y-6">
+            class="w-full max-w-sm bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/90 dark:border-zinc-800 shadow-float p-7 sm:p-8 text-center space-y-6">
             <div class="mx-auto w-14 h-14 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shadow-soft">
                 <i class="fa-regular fa-clock text-2xl"></i>
             </div>
 
             <div>
-                <h1 class="text-xl font-bold text-zinc-950 tracking-tight">UGG Knightsbridge</h1>
+                <h1 class="text-xl font-bold text-zinc-950 dark:text-zinc-50 tracking-tight">UGG Knightsbridge</h1>
             </div>
 
-            <div id="login-screen-checking" class="py-2 flex items-center justify-center gap-2 text-xs font-medium text-zinc-500">
-                <i class="fa-solid fa-circle-notch fa-spin text-indigo-600"></i>
+            <div id="login-screen-checking" class="py-2 flex items-center justify-center gap-2 text-xs font-medium text-zinc-500 dark:text-zinc-400">
+                <i class="fa-solid fa-circle-notch fa-spin text-indigo-600 dark:text-indigo-400"></i>
                 <span>Checking session...</span>
             </div>
 
             <div id="login-screen-actions" class="hidden space-y-3">
                 <button type="button" id="login-screen-google-btn"
-                    class="w-full py-3 px-4 rounded-2xl bg-zinc-950 hover:bg-zinc-800 active:scale-[0.99] text-white text-xs font-semibold shadow-soft transition flex items-center justify-center gap-2.5">
+                    class="w-full py-3 px-4 rounded-2xl bg-zinc-950 hover:bg-zinc-800 dark:bg-white dark:hover:bg-zinc-100 active:scale-[0.99] text-white dark:text-zinc-950 text-xs font-semibold shadow-soft transition flex items-center justify-center gap-2.5">
                     <svg class="w-4 h-4 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
                         <path fill="#34A853" d="M12 24c3.24 0 5.95-1.08 7.93-2.91l-3.88-3.05c-1.08.72-2.45 1.16-4.05 1.16-3.12 0-5.77-2.11-6.72-4.96H1.29v3.14C3.26 21.3 7.31 24 12 24Z"/>
@@ -290,16 +326,16 @@
                     </svg>
                     <span>Continue with Google</span>
                 </button>
-                <p id="login-screen-error" class="hidden text-[11px] font-medium text-rose-600 leading-snug"></p>
+                <p id="login-screen-error" class="hidden text-[11px] font-medium text-rose-600 dark:text-rose-400 leading-snug"></p>
                 <div id="login-domain-helper"
-                    class="hidden p-3 rounded-2xl bg-amber-50 border border-amber-200 text-left space-y-2">
-                    <p class="text-[11px] font-semibold text-amber-950">Add this domain in Firebase Console:</p>
-                    <p class="text-[10.5px] text-amber-900 leading-relaxed">
+                    class="hidden p-3 rounded-2xl bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-800/70 text-left space-y-2">
+                    <p class="text-[11px] font-semibold text-amber-950 dark:text-amber-200">Add this domain in Firebase Console:</p>
+                    <p class="text-[10.5px] text-amber-900 dark:text-amber-300 leading-relaxed">
                         Authentication → Settings → Authorized domains → Add domain:
                     </p>
                     <div class="flex items-center gap-1.5">
                         <code id="login-current-domain"
-                            class="flex-1 px-2.5 py-1.5 rounded-lg bg-white border border-amber-200 text-[11px] font-mono text-zinc-900 truncate select-all"></code>
+                            class="flex-1 px-2.5 py-1.5 rounded-lg bg-white dark:bg-zinc-900 border border-amber-200 dark:border-amber-800 text-[11px] font-mono text-zinc-900 dark:text-zinc-100 truncate select-all"></code>
                         <button type="button" id="copy-login-domain-btn"
                             class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] font-semibold transition flex-shrink-0">
                             Copy
@@ -312,7 +348,7 @@
 
     <!-- Top Application Header -->
     <header id="app-header"
-        class="hidden no-print sticky top-0 z-30 bg-white/85 backdrop-blur-xl border-b border-zinc-200/80">
+        class="hidden no-print sticky top-0 z-30 bg-white/85 dark:bg-zinc-950/85 backdrop-blur-xl border-b border-zinc-200/80 dark:border-zinc-800/80">
         <div class="max-w-[1440px] mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-1.5 sm:gap-3">
             <!-- Brand & Storage Status -->
             <div class="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
@@ -321,10 +357,10 @@
                     <i class="fa-regular fa-clock text-sm sm:text-base"></i>
                 </div>
                 <div class="flex-shrink-0 flex items-center">
-                    <h1 class="text-[13px] sm:text-base font-bold text-zinc-950 tracking-tight whitespace-nowrap">UGG Knightsbridge</h1>
+                    <h1 class="text-[13px] sm:text-base font-bold text-zinc-950 dark:text-zinc-50 tracking-tight whitespace-nowrap">UGG Knightsbridge</h1>
                 </div>
                 <button type="button" id="cloud-sync-pill"
-                    class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 border border-zinc-200/80 text-[11px] font-medium text-zinc-600 transition flex-shrink-0"
+                    class="inline-flex items-center gap-1.5 px-2 sm:px-2.5 py-1 rounded-full bg-zinc-100 hover:bg-zinc-200/70 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200/80 dark:border-zinc-800 text-[11px] font-medium text-zinc-600 dark:text-zinc-300 transition flex-shrink-0"
                     title="Storage sync status">
                     <span id="cloud-sync-dot" class="w-1.5 h-1.5 rounded-full bg-zinc-400 flex-shrink-0"></span>
                     <span id="cloud-sync-text" class="hidden sm:inline truncate">Local</span>
@@ -334,7 +370,7 @@
             <!-- Right Actions -->
             <div class="flex items-center gap-1 sm:gap-2.5 flex-shrink-0">
                 <button type="button" id="google-auth-btn"
-                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 h-8 sm:h-9 rounded-xl bg-white hover:bg-zinc-50 border border-zinc-200/90 text-[11px] sm:text-xs font-semibold text-zinc-800 shadow-2xs transition flex-shrink-0"
+                    class="inline-flex items-center gap-1.5 sm:gap-2 px-2 sm:px-3 h-8 sm:h-9 rounded-xl bg-white hover:bg-zinc-50 dark:bg-zinc-900 dark:hover:bg-zinc-800 border border-zinc-200/90 dark:border-zinc-800 text-[11px] sm:text-xs font-semibold text-zinc-800 dark:text-zinc-200 shadow-2xs transition flex-shrink-0"
                     title="Sign in with Google to sync your shifts">
                     <svg class="w-3.5 h-3.5 flex-shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                         <path fill="#4285F4" d="M23.745 12.27c0-.7-.06-1.4-.19-2.07H12v4.51h6.6c-.29 1.52-1.14 2.82-2.4 3.68v3.05h3.88c2.27-2.09 3.665-5.17 3.665-9.17Z"/>
@@ -345,9 +381,9 @@
                     <span id="google-auth-label" class="hidden sm:inline truncate max-w-[160px]">Sign in</span>
                     <span class="sm:hidden">Sign out</span>
                 </button>
-                <div class="inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80 gap-0.5 flex-shrink-0">
+                <div class="inline-flex items-center bg-zinc-100/90 dark:bg-zinc-900 p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-800 gap-0.5 flex-shrink-0">
                     <button type="button" id="settings-btn"
-                        class="w-7 sm:w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white transition inline-flex items-center justify-center gap-1.5"
+                        class="w-7 sm:w-8 lg:w-auto lg:px-3 h-7 rounded-lg text-xs font-semibold text-zinc-600 hover:text-zinc-950 hover:bg-white dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-800 transition inline-flex items-center justify-center gap-1.5"
                         title="Settings & Backup">
                         <i class="fa-solid fa-gear text-xs w-3.5 text-center"></i>
                         <span class="hidden lg:inline">Settings</span>
@@ -364,31 +400,31 @@
             <!-- Primary Left Column: Shifts Rota Calendar -->
             <div class="calendar-primary-col lg:col-span-8 xl:col-span-9 flex flex-col gap-5 h-[calc(100dvh-5.5rem)] sm:h-[calc(100dvh-6.5rem)] lg:h-[calc(100vh-5.75rem)] min-h-[480px] lg:min-h-[540px]">
                 <section id="shifts-workspace-view"
-                    class="calendar-shell bg-white rounded-3xl border border-zinc-200/85 shadow-soft overflow-hidden flex-1 flex flex-col min-h-0">
+                    class="calendar-shell bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/85 dark:border-zinc-800 shadow-soft overflow-hidden flex-1 flex flex-col min-h-0">
                     <!-- Shifts Month Navigation Bar -->
                     <div
-                        class="calendar-top-bar px-4 sm:px-6 py-4 lg:py-2.5 border-b border-zinc-100 flex flex-wrap items-center justify-between gap-3 relative flex-shrink-0">
+                        class="calendar-top-bar px-4 sm:px-6 py-4 lg:py-2.5 border-b border-zinc-100 dark:border-zinc-800/80 flex flex-wrap items-center justify-between gap-3 relative flex-shrink-0">
                         <div class="flex items-center gap-2.5 flex-wrap">
                             <div class="relative">
                                 <button type="button" id="shifts-month-year-picker-trigger"
-                                    class="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-950 tracking-tight hover:bg-zinc-100/80 px-2.5 py-1.5 -ml-2.5 rounded-xl transition">
+                                    class="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-zinc-950 dark:text-zinc-50 tracking-tight hover:bg-zinc-100/80 dark:hover:bg-zinc-800/80 px-2.5 py-1.5 -ml-2.5 rounded-xl transition">
                                     <span id="shifts-current-month-display">November 2026</span>
                                     <i id="shifts-month-year-chevron"
-                                        class="fa-solid fa-chevron-down text-xs text-zinc-400 transition-transform duration-200"></i>
+                                        class="fa-solid fa-chevron-down text-xs text-zinc-400 dark:text-zinc-500 transition-transform duration-200"></i>
                                 </button>
 
                                 <!-- Shifts Month / Year Quick Popover -->
                                 <div id="shifts-month-year-popover"
-                                    class="hidden no-print absolute left-0 top-full mt-2 z-40 w-72 bg-white rounded-2xl shadow-float border border-zinc-200 p-4">
+                                    class="hidden no-print absolute left-0 top-full mt-2 z-40 w-72 bg-white dark:bg-zinc-900 rounded-2xl shadow-float border border-zinc-200 dark:border-zinc-800 p-4">
                                     <div class="grid grid-cols-3 gap-3">
                                         <div id="shifts-picker-months-grid" class="col-span-2 grid grid-cols-3 gap-1.5"></div>
                                         <div id="shifts-picker-years-scroll"
-                                            class="col-span-1 max-h-44 overflow-y-auto clean-scroll border-l border-zinc-100 pl-2 space-y-1">
+                                            class="col-span-1 max-h-44 overflow-y-auto clean-scroll border-l border-zinc-100 dark:border-zinc-800 pl-2 space-y-1">
                                         </div>
                                     </div>
-                                    <div class="mt-3 pt-3 border-t border-zinc-100 flex justify-end">
+                                    <div class="mt-3 pt-3 border-t border-zinc-100 dark:border-zinc-800 flex justify-end">
                                         <button type="button" id="shifts-picker-jump-today-btn"
-                                            class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 px-2.5 py-1 rounded-lg hover:bg-indigo-50 transition">
+                                            class="text-xs font-semibold text-indigo-700 hover:text-indigo-900 dark:text-indigo-400 dark:hover:text-indigo-300 px-2.5 py-1 rounded-lg hover:bg-indigo-50 dark:hover:bg-indigo-950/60 transition">
                                             Jump to Today
                                         </button>
                                     </div>
@@ -398,18 +434,18 @@
 
                         <!-- Segmented Month Controls -->
                         <div
-                            class="no-print inline-flex items-center bg-zinc-100/90 p-1 rounded-xl border border-zinc-200/80">
+                            class="no-print inline-flex items-center bg-zinc-100/90 dark:bg-zinc-800/80 p-1 rounded-xl border border-zinc-200/80 dark:border-zinc-700/80">
                             <button type="button" id="shifts-prev-month-btn"
-                                class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-white transition"
+                                class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-white dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-700 transition"
                                 title="Previous Month">
                                 <i class="fa-solid fa-chevron-left text-xs"></i>
                             </button>
                             <button type="button" id="shifts-today-btn"
-                                class="px-3 h-8 rounded-lg text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:bg-white transition">
+                                class="px-3 h-8 rounded-lg text-xs font-semibold text-zinc-700 hover:text-zinc-950 hover:bg-white dark:text-zinc-200 dark:hover:text-zinc-50 dark:hover:bg-zinc-700 transition">
                                 Today
                             </button>
                             <button type="button" id="shifts-next-month-btn"
-                                class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-white transition"
+                                class="w-8 h-8 rounded-lg flex items-center justify-center text-zinc-600 hover:text-zinc-950 hover:bg-white dark:text-zinc-300 dark:hover:text-zinc-50 dark:hover:bg-zinc-700 transition"
                                 title="Next Month">
                                 <i class="fa-solid fa-chevron-right text-xs"></i>
                             </button>
@@ -418,41 +454,41 @@
 
                     <!-- Quick One-Tap Shift Preset Popover (Opens on Day Click) -->
                     <div id="shifts-day-popover"
-                        class="hidden no-print fixed z-[80] w-64 bg-white rounded-2xl shadow-float border border-indigo-200/90 p-3 space-y-2.5">
-                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-100">
+                        class="hidden no-print fixed z-[80] w-64 bg-white dark:bg-zinc-900 rounded-2xl shadow-float border border-indigo-200/90 dark:border-indigo-800/80 p-3 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2 pb-1.5 border-b border-zinc-100 dark:border-zinc-800">
                             <div class="min-w-0">
-                                <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-indigo-600">Add Shift</span>
-                                <span id="shifts-popover-date-label" class="block text-xs font-bold text-zinc-950 truncate">Thu 26 Nov</span>
+                                <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Add Shift</span>
+                                <span id="shifts-popover-date-label" class="block text-xs font-bold text-zinc-950 dark:text-zinc-100 truncate">Thu 26 Nov</span>
                             </div>
                             <button type="button" id="close-shifts-popover-btn"
-                                class="w-6 h-6 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 flex items-center justify-center transition flex-shrink-0"
+                                class="w-6 h-6 rounded-lg text-zinc-400 hover:text-zinc-800 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:text-zinc-100 dark:hover:bg-zinc-800 flex items-center justify-center transition flex-shrink-0"
                                 title="Close">
                                 <i class="fa-solid fa-xmark text-xs"></i>
                             </button>
                         </div>
                         <div class="grid grid-cols-2 gap-1.5">
                             <button type="button" data-quick-shift="08:00-17:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 dark:bg-indigo-950/50 dark:hover:bg-indigo-600 text-indigo-700 hover:text-white dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/70 text-[11px] font-semibold transition text-center">
                                 08:00 – 17:00
                             </button>
                             <button type="button" data-quick-shift="09:00-18:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 dark:bg-indigo-950/50 dark:hover:bg-indigo-600 text-indigo-700 hover:text-white dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/70 text-[11px] font-semibold transition text-center">
                                 09:00 – 18:00
                             </button>
                             <button type="button" data-quick-shift="10:00-19:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 dark:bg-indigo-950/50 dark:hover:bg-indigo-600 text-indigo-700 hover:text-white dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/70 text-[11px] font-semibold transition text-center">
                                 10:00 – 19:00
                             </button>
                             <button type="button" data-quick-shift="11:00-20:00"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 dark:bg-indigo-950/50 dark:hover:bg-indigo-600 text-indigo-700 hover:text-white dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/70 text-[11px] font-semibold transition text-center">
                                 11:00 – 20:00
                             </button>
                             <button type="button" data-quick-shift="11:30-20:30"
-                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 text-indigo-700 hover:text-white border border-indigo-200/80 text-[11px] font-semibold transition text-center">
+                                class="px-2 py-2 rounded-xl bg-indigo-50/60 hover:bg-indigo-600 dark:bg-indigo-950/50 dark:hover:bg-indigo-600 text-indigo-700 hover:text-white dark:text-indigo-300 dark:hover:text-white border border-indigo-200/80 dark:border-indigo-800/70 text-[11px] font-semibold transition text-center">
                                 11:30 – 20:30
                             </button>
                             <button type="button" data-quick-shift="custom"
-                                class="px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 text-[11px] font-semibold transition inline-flex items-center justify-center gap-1">
+                                class="px-2 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white border border-indigo-700 dark:border-indigo-500 text-[11px] font-semibold transition inline-flex items-center justify-center gap-1">
                                 <i class="fa-solid fa-sliders text-[9.5px]"></i>
                                 <span>Custom</span>
                             </button>
@@ -461,7 +497,7 @@
 
                     <!-- Weekday Header Row -->
                     <div
-                        class="week-header-row grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] bg-zinc-50/70 border-b border-zinc-200/70 py-2.5 lg:py-1.5 text-center text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 select-none flex-shrink-0">
+                        class="week-header-row grid grid-cols-[28px_repeat(7,minmax(0,1fr))] sm:grid-cols-[36px_repeat(7,minmax(0,1fr))] bg-zinc-50/70 dark:bg-zinc-950/60 border-b border-zinc-200/70 dark:border-zinc-800 py-2.5 lg:py-1.5 text-center text-[10px] sm:text-[11px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 select-none flex-shrink-0">
                         <div class="px-1">Wk</div>
                         <div>Mon</div>
                         <div>Tue</div>
@@ -483,17 +519,17 @@
             <aside class="no-print lg:col-span-4 xl:col-span-3 flex flex-col gap-5">
 
                 <!-- Rota Summary Card: Today + Next Shift -->
-                <section id="selected-shifts-card" class="bg-white rounded-3xl border border-zinc-200/85 shadow-soft p-5">
-                    <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-zinc-100">
+                <section id="selected-shifts-card" class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/85 dark:border-zinc-800 shadow-soft p-5">
+                    <div class="flex items-center justify-between gap-2 pb-3.5 border-b border-zinc-100 dark:border-zinc-800">
                         <div class="min-w-0">
                             <span
-                                class="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Rota
+                                class="block text-[10px] font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Rota
                                 Overview</span>
-                            <h2 id="shifts-summary-month-title" class="text-sm font-bold text-zinc-950 truncate mt-0.5">
+                            <h2 id="shifts-summary-month-title" class="text-sm font-bold text-zinc-950 dark:text-zinc-50 truncate mt-0.5">
                                 Today &amp; Next Shift</h2>
                         </div>
                         <button type="button" id="selected-shifts-add-btn"
-                            class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
+                            class="w-8 h-8 rounded-xl bg-zinc-100 hover:bg-zinc-950 dark:bg-zinc-800 dark:hover:bg-white text-zinc-700 hover:text-white dark:text-zinc-200 dark:hover:text-zinc-950 flex items-center justify-center transition flex-shrink-0"
                             title="Add shift">
                             <i class="fa-solid fa-plus text-xs"></i>
                         </button>
@@ -502,18 +538,18 @@
                 </section>
 
                 <!-- AI Shifts Assistant Card -->
-                <section class="bg-white rounded-3xl border border-zinc-200/85 shadow-soft p-5">
+                <section class="bg-white dark:bg-zinc-900 rounded-3xl border border-zinc-200/85 dark:border-zinc-800 shadow-soft p-5">
                     <div class="flex items-center justify-between gap-2 mb-3.5">
                         <div class="flex items-center gap-2">
                             <div
-                                class="w-7 h-7 rounded-lg bg-zinc-950 text-white flex items-center justify-center shadow-2xs">
+                                class="w-7 h-7 rounded-lg bg-zinc-950 dark:bg-indigo-600 text-white flex items-center justify-center shadow-2xs">
                                 <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24" aria-hidden="true">
                                     <path d="M11 2L13.1 7.9L19 10L13.1 12.1L11 18L8.9 12.1L3 10L8.9 7.9L11 2Z" />
                                     <path class="animate-pulse" d="M18.5 14L19.4 16.6L22 17.5L19.4 18.4L18.5 21L17.6 18.4L15 17.5L17.6 16.6L18.5 14Z" />
                                     <circle cx="19" cy="5" r="1.15" class="opacity-85" />
                                 </svg>
                             </div>
-                            <h2 class="text-sm font-bold text-zinc-950 tracking-tight">AI Assistant</h2>
+                            <h2 class="text-sm font-bold text-zinc-950 dark:text-zinc-50 tracking-tight">AI Assistant</h2>
                         </div>
                         <div class="flex items-center gap-1.5">
                             <button type="button" id="ai-live-call-btn"
@@ -547,22 +583,22 @@
                     <form id="ai-command-form" class="relative flex items-center gap-1.5">
                         <div class="relative flex-1 min-w-0">
                             <input type="text" id="ai-command-input" placeholder="Ask or manage shifts..."
-                                class="w-full pl-3.5 pr-9 py-2.5 bg-zinc-50 border border-zinc-200/90 rounded-xl text-xs text-zinc-900 placeholder:text-zinc-400 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition">
+                                class="w-full pl-3.5 pr-9 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200/90 dark:border-zinc-800 rounded-xl text-xs text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950/10 dark:focus:ring-indigo-500/20 focus:border-zinc-950 dark:focus:border-indigo-500 transition">
                             <button type="button" id="ai-voice-btn"
-                                class="absolute inset-y-0 right-0 px-2.5 text-zinc-400 hover:text-zinc-800 flex items-center justify-center transition"
+                                class="absolute inset-y-0 right-0 px-2.5 text-zinc-400 hover:text-zinc-800 dark:text-zinc-500 dark:hover:text-zinc-200 flex items-center justify-center transition"
                                 title="Dictate command">
                                 <i id="ai-voice-icon" class="fi fi-rr-microphone text-sm leading-none"></i>
                             </button>
                         </div>
                         <button type="submit" id="ai-submit-btn"
-                            class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-950 text-zinc-700 hover:text-white flex items-center justify-center transition flex-shrink-0"
+                            class="w-9 h-9 rounded-xl bg-zinc-100 hover:bg-zinc-950 dark:bg-zinc-800 dark:hover:bg-indigo-600 text-zinc-700 hover:text-white dark:text-zinc-200 flex items-center justify-center transition flex-shrink-0"
                             title="Send">
                             <i class="fa-solid fa-arrow-up text-xs"></i>
                         </button>
                     </form>
 
                     <!-- Live Voice Session Status Bar -->
-                    <div id="live-call-panel" class="hidden mt-4 pt-4 border-t border-zinc-100">
+                    <div id="live-call-panel" class="hidden mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                         <div
                             class="relative overflow-hidden bg-gradient-to-br from-zinc-900 via-zinc-950 to-black text-white rounded-2xl px-3.5 py-3 flex items-center justify-between gap-2.5 shadow-[0_10px_25px_-6px_rgba(9,9,11,0.55),inset_0_1px_0_rgba(255,255,255,0.1)] ring-1 ring-white/10">
                             <div
@@ -604,12 +640,12 @@
                     </div>
 
                     <!-- Live Transcript -->
-                    <div id="ai-transcript-wrapper" class="hidden mt-4 pt-4 border-t border-zinc-100">
+                    <div id="ai-transcript-wrapper" class="hidden mt-4 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                         <div class="flex items-center justify-between mb-2.5">
-                            <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400">Live
+                            <span class="text-[10px] font-semibold uppercase tracking-widest text-zinc-400 dark:text-zinc-500">Live
                                 Transcript</span>
                             <button type="button" id="ai-transcript-clear-btn"
-                                class="text-[11px] font-medium text-zinc-400 hover:text-zinc-700 transition">
+                                class="text-[11px] font-medium text-zinc-400 hover:text-zinc-700 dark:text-zinc-500 dark:hover:text-zinc-300 transition">
                                 Clear
                             </button>
                         </div>
@@ -624,16 +660,16 @@
 
     <!-- Add / Edit Shift Modal -->
     <div id="shift-modal"
-        class="hidden no-print fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        class="hidden no-print fixed inset-0 bg-zinc-950/40 dark:bg-black/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div
-            class="bg-white rounded-t-3xl sm:rounded-3xl shadow-float border border-zinc-200 w-full max-w-md overflow-hidden p-6">
-            <div class="flex items-center justify-between pb-4 border-b border-zinc-100">
+            class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl shadow-float border border-zinc-200 dark:border-zinc-800 w-full max-w-md overflow-hidden p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div class="flex items-center gap-2">
                     <span class="w-2.5 h-2.5 rounded-full bg-indigo-600"></span>
-                    <h3 id="shift-modal-title" class="font-semibold text-zinc-950 text-[15px] tracking-tight">Add Shift</h3>
+                    <h3 id="shift-modal-title" class="font-semibold text-zinc-950 dark:text-zinc-50 text-[15px] tracking-tight">Add Shift</h3>
                 </div>
                 <button type="button" id="close-shift-modal-btn"
-                    class="text-zinc-400 hover:text-zinc-800 rounded-xl hover:bg-zinc-100 transition w-8 h-8 flex items-center justify-center">
+                    class="text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition w-8 h-8 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
@@ -645,7 +681,7 @@
 
                 <!-- Predetermined Shift Presets + Custom -->
                 <div>
-                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Shift Hours</span>
+                    <span class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Shift Hours</span>
                     <div id="shift-preset-grid" class="grid grid-cols-3 gap-2">
                         <button type="button" data-shift-preset="08:00-17:00"
                             class="py-2 px-2.5 rounded-xl border text-xs font-semibold transition text-center">
@@ -675,31 +711,31 @@
                 </div>
 
                 <!-- Custom Time Range Fields -->
-                <div id="shift-custom-time-wrap" class="hidden grid grid-cols-2 gap-3 p-3 rounded-2xl bg-indigo-50/60 border border-indigo-100">
+                <div id="shift-custom-time-wrap" class="hidden grid grid-cols-2 gap-3 p-3 rounded-2xl bg-indigo-50/60 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/70">
                     <div>
                         <label for="shift-start-time"
-                            class="block text-[10.5px] font-semibold text-indigo-900/75 uppercase tracking-wider mb-1">Start Time</label>
+                            class="block text-[10.5px] font-semibold text-indigo-900/75 dark:text-indigo-300 uppercase tracking-wider mb-1">Start Time</label>
                         <input type="time" id="shift-start-time" value="09:00"
-                            class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-zinc-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition">
+                            class="w-full px-3 py-2 bg-white dark:bg-zinc-950 border border-indigo-200 dark:border-indigo-800 rounded-xl text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition">
                     </div>
                     <div>
                         <label for="shift-end-time"
-                            class="block text-[10.5px] font-semibold text-indigo-900/75 uppercase tracking-wider mb-1">End Time</label>
+                            class="block text-[10.5px] font-semibold text-indigo-900/75 dark:text-indigo-300 uppercase tracking-wider mb-1">End Time</label>
                         <input type="time" id="shift-end-time" value="18:00"
-                            class="w-full px-3 py-2 bg-white border border-indigo-200 rounded-xl text-zinc-900 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition">
+                            class="w-full px-3 py-2 bg-white dark:bg-zinc-950 border border-indigo-200 dark:border-indigo-800 rounded-xl text-zinc-900 dark:text-zinc-100 text-xs font-semibold focus:outline-none focus:ring-2 focus:ring-indigo-600/20 focus:border-indigo-600 transition">
                     </div>
                 </div>
 
                 <div>
                     <label for="shift-label"
-                        class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">Role / Note (Optional)</label>
+                        class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Role / Note (Optional)</label>
                     <input type="text" id="shift-label" placeholder="e.g. Floor, Opening, Closing, Manager"
-                        class="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
+                        class="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
                 </div>
 
                 <!-- Shift Colour / Swap Status Toggle -->
                 <div>
-                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-2">Shift Status / Colour</span>
+                    <span class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-2">Shift Status / Colour</span>
                     <div id="shift-color-grid" class="grid grid-cols-2 gap-2">
                         <button type="button" data-shift-color="indigo"
                             class="py-2 px-3 rounded-xl border text-xs font-semibold transition inline-flex items-center justify-center gap-2">
@@ -717,15 +753,15 @@
                 <div class="grid grid-cols-2 gap-3">
                     <div>
                         <label for="shift-date"
-                            class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">Date</label>
+                            class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Date</label>
                         <input type="date" id="shift-date" required
-                            class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
+                            class="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 text-xs font-medium focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
                     </div>
                     <div>
                         <label for="shift-recurrence"
-                            class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider mb-1.5">Repeat</label>
+                            class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider mb-1.5">Repeat</label>
                         <select id="shift-recurrence"
-                            class="w-full px-3 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-xs font-medium focus:bg-white focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
+                            class="w-full px-3 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 text-xs font-medium focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-indigo-600/15 focus:border-indigo-600 transition">
                             <option value="none">Single day</option>
                             <option value="weekly">Weekly</option>
                             <option value="biweekly">Every 2 weeks</option>
@@ -734,14 +770,14 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between gap-2 pt-4 border-t border-zinc-100">
+                <div class="flex items-center justify-between gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                     <button type="button" id="delete-shift-btn"
-                        class="hidden px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-xl text-xs font-semibold transition">
+                        class="hidden px-3.5 py-2.5 bg-rose-50 hover:bg-rose-100 dark:bg-rose-950/60 dark:hover:bg-rose-950 text-rose-600 dark:text-rose-400 rounded-xl text-xs font-semibold transition">
                         Delete
                     </button>
                     <div class="flex items-center gap-2 ml-auto">
                         <button type="button" id="cancel-shift-modal-btn"
-                            class="px-4 py-2.5 border border-zinc-200 text-zinc-600 rounded-xl text-xs font-semibold hover:bg-zinc-50 transition">
+                            class="px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 rounded-xl text-xs font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition">
                             Cancel
                         </button>
                         <button type="submit"
@@ -756,18 +792,18 @@
 
     <!-- Settings Modal (AI Voice, API Key & Shifts Backup) -->
     <div id="settings-modal"
-        class="hidden no-print fixed inset-0 bg-zinc-950/40 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
+        class="hidden no-print fixed inset-0 bg-zinc-950/40 dark:bg-black/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div
-            class="bg-white rounded-t-3xl sm:rounded-3xl shadow-float border border-zinc-200 w-full max-w-md max-h-[92vh] overflow-y-auto p-6">
-            <div class="flex items-center justify-between pb-4 border-b border-zinc-100">
+            class="bg-white dark:bg-zinc-900 rounded-t-3xl sm:rounded-3xl shadow-float border border-zinc-200 dark:border-zinc-800 w-full max-w-md max-h-[92vh] overflow-y-auto p-6">
+            <div class="flex items-center justify-between pb-4 border-b border-zinc-100 dark:border-zinc-800">
                 <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-zinc-100 text-zinc-800 flex items-center justify-center">
+                    <div class="w-9 h-9 rounded-xl bg-zinc-100 dark:bg-zinc-800 text-zinc-800 dark:text-zinc-200 flex items-center justify-center">
                         <i class="fa-solid fa-gear"></i>
                     </div>
-                    <h3 class="font-semibold text-zinc-950 text-[15px] tracking-tight">Shifts Settings</h3>
+                    <h3 class="font-semibold text-zinc-950 dark:text-zinc-50 text-[15px] tracking-tight">Shifts Settings</h3>
                 </div>
                 <button type="button" id="close-settings-modal-btn"
-                    class="text-zinc-400 hover:text-zinc-800 rounded-xl hover:bg-zinc-100 transition w-8 h-8 flex items-center justify-center">
+                    class="text-zinc-400 hover:text-zinc-800 dark:hover:text-zinc-200 rounded-xl hover:bg-zinc-100 dark:hover:bg-zinc-800 transition w-8 h-8 flex items-center justify-center">
                     <i class="fa-solid fa-xmark text-sm"></i>
                 </button>
             </div>
@@ -776,13 +812,13 @@
                 <!-- 1. AI Voice Selection & Live Preview -->
                 <div class="space-y-2">
                     <label for="ai-voice-select"
-                        class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                        class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         AI Assistant Voice
                     </label>
                     <div class="flex items-center gap-2">
                         <div class="relative flex-1 min-w-0">
                             <select id="ai-voice-select"
-                                class="w-full appearance-none pl-3.5 pr-9 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition cursor-pointer">
+                                class="w-full appearance-none pl-3.5 pr-9 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 text-sm focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950/10 dark:focus:ring-indigo-500/20 focus:border-zinc-950 dark:focus:border-indigo-500 transition cursor-pointer">
                                 <option value="Aoede">Aoede — Warm & Conversational</option>
                                 <option value="Kore">Kore — Firm & Articulate</option>
                                 <option value="Leda">Leda — Youthful & Bright</option>
@@ -793,10 +829,10 @@
                                 <option value="Orus">Orus — Grounded & Steady</option>
                             </select>
                             <i
-                                class="fa-solid fa-chevron-down text-xs text-zinc-400 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
+                                class="fa-solid fa-chevron-down text-xs text-zinc-400 dark:text-zinc-500 pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2"></i>
                         </div>
                         <button type="button" id="preview-ai-voice-btn"
-                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-zinc-100 hover:bg-zinc-200/80 text-zinc-800 border border-zinc-200 rounded-xl text-xs font-semibold transition flex-shrink-0"
+                            class="inline-flex items-center gap-1.5 px-3.5 py-2.5 bg-zinc-100 hover:bg-zinc-200/80 dark:bg-zinc-800 dark:hover:bg-zinc-700 text-zinc-800 dark:text-zinc-200 border border-zinc-200 dark:border-zinc-700 rounded-xl text-xs font-semibold transition flex-shrink-0"
                             title="Listen to selected voice">
                             <i id="preview-ai-voice-icon" class="fa-solid fa-volume-high text-xs"></i>
                             <span id="preview-ai-voice-label">Preview</span>
@@ -805,38 +841,38 @@
                 </div>
 
                 <!-- 2. Gemini API Key -->
-                <div class="pt-4 border-t border-zinc-100 space-y-2">
+                <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
                     <div class="flex items-center justify-between">
                         <label for="ai-api-key-input"
-                            class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                            class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                             Gemini API Key
                         </label>
                         <button type="button" id="clear-ai-key-btn"
-                            class="text-[11px] font-semibold text-rose-600 hover:text-rose-700">
+                            class="text-[11px] font-semibold text-rose-600 hover:text-rose-700 dark:text-rose-400 dark:hover:text-rose-300">
                             Remove Key
                         </button>
                     </div>
                     <input type="password" id="ai-api-key-input" placeholder="AIzaSy..."
-                        class="w-full px-3.5 py-2.5 bg-zinc-50 border border-zinc-200 rounded-xl text-zinc-900 text-sm focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-950/10 focus:border-zinc-950 transition">
-                    <p class="text-[11px] text-zinc-500 leading-relaxed">
+                        class="w-full px-3.5 py-2.5 bg-zinc-50 dark:bg-zinc-950 border border-zinc-200 dark:border-zinc-800 rounded-xl text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 dark:placeholder:text-zinc-500 text-sm focus:bg-white dark:focus:bg-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-950/10 dark:focus:ring-indigo-500/20 focus:border-zinc-950 dark:focus:border-indigo-500 transition">
+                    <p class="text-[11px] text-zinc-500 dark:text-zinc-400 leading-relaxed">
                         Saved locally in your browser (and synced if Firebase is configured).
                     </p>
                 </div>
 
                 <!-- 3. JSON Backup & Restore -->
-                <div class="pt-4 border-t border-zinc-100 space-y-2.5">
-                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2.5">
+                    <span class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         Shifts Backup
                     </span>
                     <div class="grid grid-cols-2 gap-2.5">
                         <button type="button" id="save-backup-btn"
-                            class="inline-flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-semibold px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs transition">
-                            <i class="fa-solid fa-download text-xs text-zinc-500"></i>
+                            class="inline-flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-950 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs transition">
+                            <i class="fa-solid fa-download text-xs text-zinc-500 dark:text-zinc-400"></i>
                             <span>Export JSON</span>
                         </button>
                         <label for="restore-file-input" id="restore-backup-btn"
-                            class="cursor-pointer inline-flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 text-zinc-700 font-semibold px-3.5 py-2.5 rounded-xl border border-zinc-200 text-xs transition relative overflow-hidden">
-                            <i class="fa-solid fa-upload text-xs text-zinc-500"></i>
+                            class="cursor-pointer inline-flex items-center justify-center gap-2 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-950 dark:hover:bg-zinc-800 text-zinc-700 dark:text-zinc-200 font-semibold px-3.5 py-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 text-xs transition relative overflow-hidden">
+                            <i class="fa-solid fa-upload text-xs text-zinc-500 dark:text-zinc-400"></i>
                             <span>Import JSON</span>
                             <input type="file" id="restore-file-input" accept=".json,application/json,text/plain"
                                 class="sr-only">
@@ -845,25 +881,25 @@
                 </div>
 
                 <!-- 4. Mobile App Install (Shown only on mobile when installable) -->
-                <div id="mobile-install-section" class="hidden md:hidden pt-4 border-t border-zinc-100 space-y-2.5">
-                    <span class="block text-[11px] font-semibold text-zinc-500 uppercase tracking-wider">
+                <div id="mobile-install-section" class="hidden md:hidden pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2.5">
+                    <span class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         Mobile App
                     </span>
                     <button type="button" id="install-app-btn"
-                        class="w-full inline-flex items-center justify-center gap-2 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-semibold px-4 py-2.5 rounded-xl border border-indigo-200/80 text-xs transition">
+                        class="w-full inline-flex items-center justify-center gap-2 bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-950/60 dark:hover:bg-indigo-950 text-indigo-700 dark:text-indigo-300 font-semibold px-4 py-2.5 rounded-xl border border-indigo-200/80 dark:border-indigo-800/70 text-xs transition">
                         <i class="fa-solid fa-download text-xs"></i>
                         <span>Install App</span>
                     </button>
                 </div>
 
                 <!-- Modal Footer -->
-                <div class="flex items-center justify-end gap-2 pt-4 border-t border-zinc-100">
+                <div class="flex items-center justify-end gap-2 pt-4 border-t border-zinc-100 dark:border-zinc-800">
                     <button type="button" id="cancel-settings-btn"
-                        class="px-4 py-2.5 border border-zinc-200 text-zinc-600 rounded-xl text-xs font-semibold hover:bg-zinc-50 transition">
+                        class="px-4 py-2.5 border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-300 rounded-xl text-xs font-semibold hover:bg-zinc-50 dark:hover:bg-zinc-800 transition">
                         Cancel
                     </button>
                     <button type="submit"
-                        class="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 text-white rounded-xl text-xs font-semibold transition">
+                        class="px-5 py-2.5 bg-zinc-950 hover:bg-zinc-800 dark:bg-indigo-600 dark:hover:bg-indigo-700 text-white rounded-xl text-xs font-semibold transition">
                         Save Settings
                     </button>
                 </div>
@@ -1052,20 +1088,20 @@
             indigo: {
                 name: "Standard",
                 swatch: "bg-indigo-600",
-                pill: "bg-indigo-600 text-white border-indigo-700 hover:bg-indigo-700",
-                pastPill: "bg-indigo-100/80 text-indigo-800 border-indigo-200/80 hover:bg-indigo-100",
-                dot: "bg-indigo-600",
-                card: "bg-indigo-50/75 hover:bg-indigo-100/75 border-indigo-200/80",
-                badgeText: "text-indigo-600"
+                pill: "bg-indigo-600 text-white border-indigo-700 hover:bg-indigo-700 dark:bg-indigo-600 dark:text-white dark:border-indigo-500 dark:hover:bg-indigo-500",
+                pastPill: "bg-indigo-100/80 text-indigo-800 border-indigo-200/80 hover:bg-indigo-100 dark:bg-indigo-950/65 dark:text-indigo-300 dark:border-indigo-800/70 dark:hover:bg-indigo-950",
+                dot: "bg-indigo-600 dark:bg-indigo-400",
+                card: "bg-indigo-50/75 hover:bg-indigo-100/75 border-indigo-200/80 dark:bg-indigo-950/45 dark:hover:bg-indigo-950/70 dark:border-indigo-800/70",
+                badgeText: "text-indigo-600 dark:text-indigo-400"
             },
             amber: {
                 name: "Swap / Change",
                 swatch: "bg-amber-500",
-                pill: "bg-amber-500 text-zinc-950 border-amber-600 hover:bg-amber-600",
-                pastPill: "bg-amber-100/80 text-amber-900 border-amber-200/80 hover:bg-amber-100",
-                dot: "bg-amber-500",
-                card: "bg-amber-50/85 hover:bg-amber-100/80 border-amber-200/90",
-                badgeText: "text-amber-700"
+                pill: "bg-amber-500 text-zinc-950 border-amber-600 hover:bg-amber-600 dark:bg-amber-400 dark:text-zinc-950 dark:border-amber-300 dark:hover:bg-amber-300",
+                pastPill: "bg-amber-100/80 text-amber-900 border-amber-200/80 hover:bg-amber-100 dark:bg-amber-950/65 dark:text-amber-300 dark:border-amber-800/70 dark:hover:bg-amber-950",
+                dot: "bg-amber-500 dark:bg-amber-400",
+                card: "bg-amber-50/85 hover:bg-amber-100/80 border-amber-200/90 dark:bg-amber-950/45 dark:hover:bg-amber-950/70 dark:border-amber-800/70",
+                badgeText: "text-amber-700 dark:text-amber-400"
             }
         };
 
@@ -1361,7 +1397,7 @@
                 const weekNum = getFiscalWeekNumber(weekMonday);
 
                 const wkCell = document.createElement("div");
-                wkCell.className = "week-num-cell border-r border-b border-zinc-200/70 bg-zinc-50/40 px-1 sm:px-0 text-[9.5px] sm:text-[11px] font-semibold text-zinc-400 flex items-start justify-center pt-2 select-none";
+                wkCell.className = "week-num-cell border-r border-b border-zinc-200/70 dark:border-zinc-800/80 bg-zinc-50/40 dark:bg-zinc-950/40 px-1 sm:px-0 text-[9.5px] sm:text-[11px] font-semibold text-zinc-400 dark:text-zinc-500 flex items-start justify-center pt-2 select-none";
                 wkCell.textContent = `W${weekNum}`;
                 grid.appendChild(wkCell);
 
@@ -1377,12 +1413,16 @@
                     const cell = document.createElement("div");
                     cell.setAttribute("data-shift-date", cellKey);
                     const surfaceClass = isCurrentMonth
-                        ? (isPastDay ? "bg-zinc-50/80 hover:bg-zinc-100/70" : "bg-white hover:bg-indigo-50/35")
-                        : (isPastDay ? "bg-zinc-50/35 text-zinc-400/75 hover:bg-zinc-100/40" : "bg-zinc-50/50 text-zinc-400 hover:bg-zinc-100/50");
+                        ? (isPastDay
+                            ? "bg-zinc-50/80 hover:bg-zinc-100/70 dark:bg-zinc-950/55 dark:hover:bg-zinc-900/80"
+                            : "bg-white hover:bg-indigo-50/35 dark:bg-zinc-900 dark:hover:bg-indigo-950/25")
+                        : (isPastDay
+                            ? "bg-zinc-50/35 text-zinc-400/75 hover:bg-zinc-100/40 dark:bg-zinc-950/80 text-zinc-500 dark:hover:bg-zinc-900/50"
+                            : "bg-zinc-50/50 text-zinc-400 hover:bg-zinc-100/50 dark:bg-zinc-950/65 text-zinc-500 dark:hover:bg-zinc-900/60");
                     cell.className = [
-                        "day-cell border-r border-b border-zinc-200/70 p-0.5 sm:p-1.5 lg:p-1 min-h-0 flex flex-col gap-0.5 sm:gap-1 lg:gap-0.5 transition cursor-pointer relative overflow-hidden",
+                        "day-cell border-r border-b border-zinc-200/70 dark:border-zinc-800/80 p-0.5 sm:p-1.5 lg:p-1 min-h-0 flex flex-col gap-0.5 sm:gap-1 lg:gap-0.5 transition cursor-pointer relative overflow-hidden",
                         surfaceClass,
-                        isSelected ? "ring-2 ring-inset ring-indigo-600/85 bg-indigo-50/25" : ""
+                        isSelected ? "ring-2 ring-inset ring-indigo-600/85 dark:ring-indigo-400/80 bg-indigo-50/25 dark:bg-indigo-950/25" : ""
                     ].join(" ");
 
                     cell.addEventListener("click", (e) => {
@@ -1401,8 +1441,8 @@
                         dayBadge.className = "is-today-badge w-6 h-6 rounded-full bg-indigo-600 text-white text-[11px] sm:text-xs font-bold flex items-center justify-center shadow-2xs";
                     } else {
                         const numColor = isCurrentMonth
-                            ? (isPastDay ? "text-zinc-500" : "text-zinc-800")
-                            : (isPastDay ? "text-zinc-400/70" : "text-zinc-400");
+                            ? (isPastDay ? "text-zinc-500 dark:text-zinc-500" : "text-zinc-800 dark:text-zinc-200")
+                            : (isPastDay ? "text-zinc-400/70 dark:text-zinc-600" : "text-zinc-400 dark:text-zinc-600");
                         dayBadge.className = `w-6 h-6 rounded-full text-[11px] sm:text-xs font-semibold flex items-center justify-center ${numColor}`;
                     }
                     headerRow.appendChild(dayBadge);
@@ -1458,7 +1498,7 @@
                 const isActive = btn.getAttribute("data-shift-preset") === key;
                 btn.className = isActive
                     ? "py-2 px-2.5 rounded-xl border border-indigo-600 bg-indigo-600 text-white text-xs font-semibold transition text-center shadow-2xs"
-                    : "py-2 px-2.5 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-indigo-50/60 text-zinc-700 hover:text-indigo-700 text-xs font-semibold transition text-center";
+                    : "py-2 px-2.5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 hover:bg-indigo-50/60 dark:bg-zinc-950 dark:hover:bg-indigo-950/40 text-zinc-700 hover:text-indigo-700 dark:text-zinc-300 dark:hover:text-indigo-300 text-xs font-semibold transition text-center";
             });
 
             if (key === "custom") {
@@ -1480,11 +1520,11 @@
                 const btnColor = btn.getAttribute("data-shift-color");
                 const isActive = btnColor === key;
                 if (isActive && key === "indigo") {
-                    btn.className = "py-2 px-3 rounded-xl border border-indigo-600 bg-indigo-50 text-indigo-900 text-xs font-semibold transition inline-flex items-center justify-center gap-2 ring-2 ring-indigo-600/20";
+                    btn.className = "py-2 px-3 rounded-xl border border-indigo-600 bg-indigo-50 dark:bg-indigo-950/60 text-indigo-900 dark:text-indigo-200 text-xs font-semibold transition inline-flex items-center justify-center gap-2 ring-2 ring-indigo-600/20";
                 } else if (isActive && key === "amber") {
-                    btn.className = "py-2 px-3 rounded-xl border border-amber-500 bg-amber-50 text-amber-950 text-xs font-semibold transition inline-flex items-center justify-center gap-2 ring-2 ring-amber-500/25";
+                    btn.className = "py-2 px-3 rounded-xl border border-amber-500 bg-amber-50 dark:bg-amber-950/60 text-amber-950 dark:text-amber-200 text-xs font-semibold transition inline-flex items-center justify-center gap-2 ring-2 ring-amber-500/25";
                 } else {
-                    btn.className = "py-2 px-3 rounded-xl border border-zinc-200 bg-zinc-50 hover:bg-zinc-100 text-zinc-600 text-xs font-semibold transition inline-flex items-center justify-center gap-2";
+                    btn.className = "py-2 px-3 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 hover:bg-zinc-100 dark:bg-zinc-950 dark:hover:bg-zinc-800 text-zinc-600 dark:text-zinc-400 text-xs font-semibold transition inline-flex items-center justify-center gap-2";
                 }
             });
         }
@@ -1606,7 +1646,7 @@
                 const isActive = idx === shiftsActiveMonthIndex;
                 btn.className = isActive
                     ? "py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white shadow-2xs"
-                    : "py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 transition";
+                    : "py-2 rounded-xl text-xs font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800 transition";
                 btn.textContent = mName;
                 btn.addEventListener("click", () => {
                     shiftsActiveMonthIndex = idx;
@@ -1623,7 +1663,7 @@
                 const isActive = y === shiftsActiveYear;
                 btn.className = isActive
                     ? "w-full py-1.5 px-2.5 rounded-xl text-xs font-semibold bg-indigo-600 text-white text-center"
-                    : "w-full py-1.5 px-2.5 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 text-center transition";
+                    : "w-full py-1.5 px-2.5 rounded-xl text-xs font-medium text-zinc-600 hover:bg-zinc-100 dark:text-zinc-400 dark:hover:bg-zinc-800 text-center transition";
                 btn.textContent = String(y);
                 btn.addEventListener("click", () => {
                     shiftsActiveYear = y;
@@ -1674,7 +1714,7 @@
                 const row = document.createElement("div");
                 row.className = isTodayItem || isSwapped
                     ? `flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl border transition cursor-pointer ${theme.card}`
-                    : "flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-zinc-50/90 hover:bg-indigo-50/60 border border-zinc-200/70 transition cursor-pointer";
+                    : "flex items-center justify-between gap-2 px-3 py-2.5 rounded-2xl bg-zinc-50/90 hover:bg-indigo-50/60 dark:bg-zinc-950/70 dark:hover:bg-indigo-950/35 border border-zinc-200/70 dark:border-zinc-800 transition cursor-pointer";
                 row.addEventListener("click", () => openEditShiftModal(sh.id));
 
                 const shiftPrimaryText = sh.label
@@ -1684,14 +1724,14 @@
 
                 row.innerHTML = `
                     <div class="min-w-0">
-                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400"}">${escapeHtml(badgeLabel)}</span>
+                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider ${isTodayItem || isSwapped ? theme.badgeText : "text-zinc-400 dark:text-zinc-500"}">${escapeHtml(badgeLabel)}</span>
                         <div class="flex items-center gap-1.5 mt-0.5 min-w-0">
                             <span class="w-2 h-2 rounded-full ${theme.dot} flex-shrink-0"></span>
-                            <span class="text-xs font-bold text-zinc-950 truncate">${escapeHtml(shiftPrimaryText)}</span>
-                            <span class="text-[11px] text-zinc-500 flex-shrink-0">${escapeHtml(subDateText)}</span>
+                            <span class="text-xs font-bold text-zinc-950 dark:text-zinc-100 truncate">${escapeHtml(shiftPrimaryText)}</span>
+                            <span class="text-[11px] text-zinc-500 dark:text-zinc-400 flex-shrink-0">${escapeHtml(subDateText)}</span>
                         </div>
                     </div>
-                    <i class="fa-solid fa-pen text-[10px] text-zinc-300 flex-shrink-0"></i>
+                    <i class="fa-solid fa-pen text-[10px] text-zinc-300 dark:text-zinc-600 flex-shrink-0"></i>
                 `;
                 return row;
             };
@@ -1702,11 +1742,11 @@
                 });
             } else {
                 const emptyToday = document.createElement("div");
-                emptyToday.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80 flex items-center justify-between";
+                emptyToday.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 dark:bg-zinc-950/50 border border-dashed border-zinc-200/80 dark:border-zinc-800 flex items-center justify-between";
                 emptyToday.innerHTML = `
                     <div>
-                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Today's Shift</span>
-                        <span class="block text-xs font-medium text-zinc-500 mt-0.5">Day off</span>
+                        <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Today's Shift</span>
+                        <span class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5">Day off</span>
                     </div>
                 `;
                 listEl.appendChild(emptyToday);
@@ -1716,17 +1756,17 @@
                 listEl.appendChild(createShiftRow("Next Shift", nextShift, false));
             } else {
                 const emptyNext = document.createElement("div");
-                emptyNext.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 border border-dashed border-zinc-200/80";
+                emptyNext.className = "px-3 py-2.5 rounded-2xl bg-zinc-50/70 dark:bg-zinc-950/50 border border-dashed border-zinc-200/80 dark:border-zinc-800";
                 emptyNext.innerHTML = `
-                    <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400">Next Shift</span>
-                    <span class="block text-xs font-medium text-zinc-500 mt-0.5">No upcoming shift scheduled</span>
+                    <span class="block text-[9.5px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500">Next Shift</span>
+                    <span class="block text-xs font-medium text-zinc-500 dark:text-zinc-400 mt-0.5">No upcoming shift scheduled</span>
                 `;
                 listEl.appendChild(emptyNext);
             }
         }
 
         // =========================================================================
-        // PERSISTENCE & OPTIONAL FIREBASE CLOUD SYNC (NO LOCK SCREEN)
+        // PERSISTENCE & OPTIONAL FIREBASE CLOUD SYNC
         // =========================================================================
         function loadLocalData() {
             try {
@@ -1886,9 +1926,11 @@
                     const item = document.createElement("div");
                     item.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
                     item.innerHTML = `
-                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
+                        <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
                         <div class="max-w-[92%] px-3 py-2 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
-                            isUser ? "bg-zinc-950 text-white rounded-br-sm" : "bg-zinc-100 text-zinc-900 rounded-bl-sm"
+                            isUser
+                                ? "bg-zinc-950 text-white dark:bg-indigo-600 rounded-br-sm"
+                                : "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 rounded-bl-sm"
                         }"></div>
                     `;
                     list.appendChild(item);
@@ -1907,9 +1949,11 @@
             const item = document.createElement("div");
             item.className = `flex flex-col ${isUser ? "items-end" : "items-start"}`;
             item.innerHTML = `
-                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
+                <span class="text-[10px] font-semibold uppercase tracking-wider text-zinc-400 dark:text-zinc-500 mb-0.5">${isUser ? "You" : "AI Assistant"}</span>
                 <div class="max-w-[92%] px-3 py-2 rounded-2xl text-[12.5px] leading-relaxed whitespace-pre-wrap break-words ${
-                    isUser ? "bg-zinc-950 text-white rounded-br-sm" : "bg-zinc-100 text-zinc-900 rounded-bl-sm"
+                    isUser
+                        ? "bg-zinc-950 text-white dark:bg-indigo-600 rounded-br-sm"
+                        : "bg-zinc-100 text-zinc-900 dark:bg-zinc-800 dark:text-zinc-100 rounded-bl-sm"
                 }">${escapeHtml(text)}</div>
             `;
             list.appendChild(item);
