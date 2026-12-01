@@ -10,25 +10,58 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="UGG Shifts">
     <title>UGG Knightsbridge Shifts</title>
-    <!-- Automatic System Dark Mode Bootstrap (Zero-Flash) -->
+    <!-- Automatic & Manual Theme Bootstrap (Zero-Flash) -->
     <script>
         (function () {
+            const THEME_STORAGE_KEY = "ugg_knightsbridge_theme_v1";
+            const VALID_THEMES = ["auto", "light", "dark"];
             const mediaQuery = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)");
-            const applySystemTheme = (isDark) => {
+
+            const getStoredThemePreference = () => {
+                try {
+                    const saved = window.localStorage.getItem(THEME_STORAGE_KEY);
+                    return VALID_THEMES.includes(saved) ? saved : "auto";
+                } catch (_) {
+                    return "auto";
+                }
+            };
+
+            const applyThemePreference = (preference) => {
+                const mode = VALID_THEMES.includes(preference) ? preference : getStoredThemePreference();
+                const isSystemDark = mediaQuery ? Boolean(mediaQuery.matches) : false;
+                const isDark = mode === "dark" ? true : mode === "light" ? false : isSystemDark;
+
                 const root = document.documentElement;
-                root.classList.toggle("dark", Boolean(isDark));
+                root.classList.toggle("dark", isDark);
                 root.style.colorScheme = isDark ? "dark" : "light";
+                root.dataset.themePreference = mode;
+
                 const metaTheme = document.querySelector('meta[name="theme-color"]');
                 if (metaTheme) {
                     metaTheme.setAttribute("content", isDark ? "#09090b" : "#4f46e5");
                 }
+                return { mode, isDark, isSystemDark };
             };
-            applySystemTheme(mediaQuery ? mediaQuery.matches : false);
+
+            window.__uggApplyTheme = applyThemePreference;
+            window.__uggGetThemePreference = getStoredThemePreference;
+
+            applyThemePreference(getStoredThemePreference());
+
+            const handleSystemChange = () => {
+                if (getStoredThemePreference() === "auto") {
+                    const info = applyThemePreference("auto");
+                    if (typeof window.__uggOnThemeApplied === "function") {
+                        window.__uggOnThemeApplied(info);
+                    }
+                }
+            };
+
             if (mediaQuery) {
                 if (typeof mediaQuery.addEventListener === "function") {
-                    mediaQuery.addEventListener("change", (e) => applySystemTheme(e.matches));
+                    mediaQuery.addEventListener("change", handleSystemChange);
                 } else if (typeof mediaQuery.addListener === "function") {
-                    mediaQuery.addListener((e) => applySystemTheme(e.matches));
+                    mediaQuery.addListener(handleSystemChange);
                 }
             }
         })();
@@ -790,7 +823,7 @@
         </div>
     </div>
 
-    <!-- Settings Modal (AI Voice, API Key & Shifts Backup) -->
+    <!-- Settings Modal (Appearance, AI Voice, API Key & Shifts Backup) -->
     <div id="settings-modal"
         class="hidden no-print fixed inset-0 bg-zinc-950/40 dark:bg-black/70 backdrop-blur-xs z-50 flex items-end sm:items-center justify-center p-0 sm:p-4">
         <div
@@ -809,8 +842,39 @@
             </div>
 
             <form id="settings-form" class="mt-5 space-y-5">
+                <!-- 0. Appearance Theme Mode (Auto / Light / Dark) -->
+                <div class="space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
+                            Appearance
+                        </span>
+                        <span id="theme-status-badge"
+                            class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 border border-indigo-200/80 dark:border-indigo-800/70 text-[10.5px] font-semibold">
+                            Auto (Light)
+                        </span>
+                    </div>
+                    <div id="theme-mode-group" role="group" aria-label="Appearance theme mode"
+                        class="grid grid-cols-3 gap-1 p-1 rounded-xl bg-zinc-100 dark:bg-zinc-950 border border-zinc-200/80 dark:border-zinc-800">
+                        <button type="button" data-theme-option="auto" aria-pressed="true"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold transition inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-circle-half-stroke text-xs"></i>
+                            <span>Auto</span>
+                        </button>
+                        <button type="button" data-theme-option="light" aria-pressed="false"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold transition inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-sun text-xs"></i>
+                            <span>Light</span>
+                        </button>
+                        <button type="button" data-theme-option="dark" aria-pressed="false"
+                            class="py-2 px-3 rounded-lg text-xs font-semibold transition inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-moon text-xs"></i>
+                            <span>Dark</span>
+                        </button>
+                    </div>
+                </div>
+
                 <!-- 1. AI Voice Selection & Live Preview -->
-                <div class="space-y-2">
+                <div class="pt-4 border-t border-zinc-100 dark:border-zinc-800 space-y-2">
                     <label for="ai-voice-select"
                         class="block text-[11px] font-semibold text-zinc-500 dark:text-zinc-400 uppercase tracking-wider">
                         AI Assistant Voice
@@ -933,6 +997,8 @@
         const SHIFTS_STORAGE_KEY = "ugg_knightsbridge_shifts_v1";
         const AI_KEY_STORAGE_KEY = "ugg_knightsbridge_gemini_key_v1";
         const AI_VOICE_STORAGE_KEY = "ugg_knightsbridge_gemini_voice_v1";
+        const THEME_STORAGE_KEY = "ugg_knightsbridge_theme_v1";
+        const VALID_THEME_MODES = ["auto", "light", "dark"];
 
         const memoryFallbackStorage = new Map();
         const safeStorage = {
@@ -1144,6 +1210,58 @@
         let geminiApiKey = cleanApiKey(safeStorage.getItem(AI_KEY_STORAGE_KEY));
         let geminiVoiceName = safeStorage.getItem(AI_VOICE_STORAGE_KEY) || "Aoede";
         if (!VALID_VOICES.includes(geminiVoiceName)) geminiVoiceName = "Aoede";
+
+        let themePreference = safeStorage.getItem(THEME_STORAGE_KEY) || "auto";
+        if (!VALID_THEME_MODES.includes(themePreference)) themePreference = "auto";
+
+        // =========================================================================
+        // THEME APPEARANCE CONTROLLER (AUTO / LIGHT / DARK)
+        // =========================================================================
+        function syncThemeSelectorUI(info) {
+            const mode = info?.mode || themePreference;
+            const isSystemDark = typeof info?.isSystemDark === "boolean"
+                ? info.isSystemDark
+                : Boolean(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches);
+
+            const statusBadge = $("theme-status-badge");
+            if (statusBadge) {
+                if (mode === "auto") {
+                    statusBadge.textContent = isSystemDark ? "Auto (Dark)" : "Auto (Light)";
+                } else if (mode === "dark") {
+                    statusBadge.textContent = "Always Dark";
+                } else {
+                    statusBadge.textContent = "Always Light";
+                }
+            }
+
+            document.querySelectorAll("#theme-mode-group [data-theme-option]").forEach((btn) => {
+                const option = btn.getAttribute("data-theme-option");
+                const isActive = option === mode;
+                btn.setAttribute("aria-pressed", isActive ? "true" : "false");
+                btn.className = isActive
+                    ? "py-2 px-3 rounded-lg bg-white dark:bg-zinc-800 text-zinc-950 dark:text-zinc-50 shadow-2xs ring-1 ring-zinc-200/80 dark:ring-zinc-700 text-xs font-semibold transition inline-flex items-center justify-center gap-1.5"
+                    : "py-2 px-3 rounded-lg text-zinc-500 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100 text-xs font-semibold transition inline-flex items-center justify-center gap-1.5";
+            });
+        }
+
+        function setThemePreference(newMode, { persist = true, syncCloud = false } = {}) {
+            const mode = VALID_THEME_MODES.includes(newMode) ? newMode : "auto";
+            themePreference = mode;
+            if (persist) {
+                safeStorage.setItem(THEME_STORAGE_KEY, mode);
+            }
+            const info = typeof window.__uggApplyTheme === "function"
+                ? window.__uggApplyTheme(mode)
+                : { mode, isDark: mode === "dark", isSystemDark: false };
+            syncThemeSelectorUI(info);
+            if (syncCloud && firestoreDb && cloudReady) {
+                pushDataToCloud();
+            }
+        }
+
+        window.__uggOnThemeApplied = (info) => {
+            syncThemeSelectorUI(info);
+        };
 
         // =========================================================================
         // DATE, FISCAL WEEK & SHIFT HELPERS
@@ -1808,6 +1926,9 @@
                 geminiVoiceName = data.geminiVoiceName;
                 safeStorage.setItem(AI_VOICE_STORAGE_KEY, geminiVoiceName);
             }
+            if (typeof data.themePreference === "string" && VALID_THEME_MODES.includes(data.themePreference)) {
+                setThemePreference(data.themePreference, { persist: true, syncCloud: false });
+            }
             saveLocalData();
             renderShiftsCalendar();
         }
@@ -1883,6 +2004,7 @@
                     shifts,
                     geminiApiKey,
                     geminiVoiceName,
+                    themePreference,
                     updatedAt: new Date().toISOString()
                 });
                 await setDoc(docRef, payload, { merge: true });
@@ -2554,6 +2676,7 @@ Stay connected and keep listening between turns until the user explicitly asks t
         function initApp() {
             loadLocalData();
             selectedShiftDateKey = formatDateKey(new Date());
+            setThemePreference(themePreference, { persist: false, syncCloud: false });
 
             $("login-screen-google-btn")?.addEventListener("click", signInWithGoogleAccount);
             $("copy-login-domain-btn")?.addEventListener("click", () => {
@@ -2725,8 +2848,16 @@ Stay connected and keep listening between turns until the user explicitly asks t
             $("live-call-mute-btn")?.addEventListener("click", toggleLiveVoiceMute);
             $("live-call-end-btn")?.addEventListener("click", stopGeminiLiveCall);
 
-            // Settings & JSON Export/Import
+            // Settings, Theme Options & JSON Export/Import
+            document.querySelectorAll("#theme-mode-group [data-theme-option]").forEach((btn) => {
+                btn.addEventListener("click", () => {
+                    const chosenMode = btn.getAttribute("data-theme-option");
+                    setThemePreference(chosenMode, { persist: true, syncCloud: true });
+                });
+            });
+
             $("settings-btn")?.addEventListener("click", () => {
+                setThemePreference(themePreference, { persist: false, syncCloud: false });
                 if ($("ai-voice-select")) $("ai-voice-select").value = geminiVoiceName;
                 if ($("ai-api-key-input")) $("ai-api-key-input").value = geminiApiKey;
                 $("settings-modal")?.classList.remove("hidden");
@@ -2743,6 +2874,7 @@ Stay connected and keep listening between turns until the user explicitly asks t
             });
             $("settings-form")?.addEventListener("submit", (e) => {
                 e.preventDefault();
+                setThemePreference(themePreference, { persist: true, syncCloud: false });
                 const voiceVal = $("ai-voice-select")?.value;
                 if (voiceVal && VALID_VOICES.includes(voiceVal)) {
                     geminiVoiceName = voiceVal;
